@@ -1,0 +1,13 @@
+{
+  "name": "nan-don",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/dela-gothic-one": "5.3.1",
+    "@fontsource/yuji-boku": "5.3.2",
+    "three": "0.188.0"
+  }
+}
