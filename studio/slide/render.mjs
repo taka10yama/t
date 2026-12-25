@@ -1,4 +1,4 @@
-// node render.mjs [--still 0,12] [--audio] [--workers 4]
+// node render.mjs [--still 0,12] [--audio] [--from 秒] [--workers 4]
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { spawnSync } from 'node:child_process';
 import { FPS, END } from './timeline.mjs'; import { renderAudio } from './audio.mjs';
 const require = createRequire(import.meta.url); let pw; try { pw = require('playwright'); } catch { pw = require(path.join(spawnSync('npm', ['root', '-g'], { encoding: 'utf8' }).stdout.trim(), 'playwright')); }
@@ -23,8 +23,9 @@ const open = async () => { const p = await br.newPage(); p.on('pageerror', e => 
 if (opt('--audio')) mux();
 else if (opt('--still')) { const p = await open(), ts = opt('--still').split(','); for (const t of ts) { const s = Date.now(); await p.evaluate(([t, f]) => post(t, f), [+t, `s_${t}.jpg`]); console.log(t, Date.now() - s, 'ms'); } }
 else {
-  for (const f of fs.readdirSync(fr)) if (/^\d{5}\.jpg$/.test(f)) fs.unlinkSync(path.join(fr, f));
-  const N = Math.round(END * FPS); let i = 0; const t0 = Date.now();
+  const from = Math.round(+(opt('--from') ?? 0) * FPS);
+  for (const f of fs.readdirSync(fr)) if (/^\d{5}\.jpg$/.test(f) && parseInt(f) >= from) fs.unlinkSync(path.join(fr, f));
+  const N = Math.round(END * FPS); let i = from; const t0 = Date.now();
   await Promise.all(Array.from({ length: +(opt('--workers') ?? 4) }, async () => { const p = await open(); while (i < N) { const n = i++; await p.evaluate(([t, f]) => post(t, f), [n / FPS, String(n).padStart(5, '0') + '.jpg']); if (n % 100 === 0) console.log(n, '/', N, ((Date.now() - t0) / 1000 | 0) + 's'); } }));
   mux();
 }

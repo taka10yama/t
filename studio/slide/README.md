@@ -26,6 +26,7 @@ sudo apt-get install -y fluidsynth musescore-general-soundfont ffmpeg
 node check.mjs                   # 手順どおりに解けるかを確認
 node render.mjs                  # → out/sagrada.mp4, sagrada_ja.mp4, sagrada_en.mp4
 node render.mjs --still 0,9.6    # 静止画だけ確認
+node render.mjs --from 17.5       # 17.5秒以降の映像だけ描き直す
 node render.mjs --audio          # 映像はそのまま、音だけ作り直す
 ```
 
