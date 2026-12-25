@@ -70,7 +70,7 @@ window.frame = t => {
   // ---- カメラ ----
   const FULL = 213, NEAR = 26, h0x = X(B.startHole), h0z = Z(B.startHole), fx = X(HOLE), fz = Z(HOLE);
   let z = 0, cx = 0, cz = 0; // z: 0=引き 1=寄り
-  if (s < 60) { z = 1 - io5((s - 13) / 17); cx = h0x; cz = h0z; } else if (s < T.OUT) { z = io5((s - 98.6) / 4.6) * (1 - io5((s - 109.6) / 8.5)); cx = fx; cz = fz; } else { z = io5((s - T.OUT - 1) / 8.6); cx = h0x; cz = h0z; }
+  if (s < 60) { z = 1 - io5((s - 9) / 20); cx = h0x; cz = h0z; } else if (s < T.OUT) { z = io5((s - 98.6) / 4.6) * (1 - io5((s - 109.6) / 8.5)); cx = fx; cz = fz; } else { z = io5((s - T.OUT - 1) / 8.6); cx = h0x; cz = h0z; }
   const push = s > 30 && s < 99 ? .06 * io((s - 34) / 60) : s > 118 && s < T.OUT ? .05 * io((s - 112) / 20) : s >= T.OUT ? .05 : 0;
   const d = Math.exp(lerp(Math.log(FULL * (1 - push)), Math.log(NEAR), z)) * (1 - kick * .035), foc = cl(z * 1.0) ** .55, flat = io((s - 110) / 8) * (1 - io((s - T.OUT) / 6)), tilt = lerp(.05 * (1 - flat), .62, z ** 2) + (s > 30 && s < 98 ? .05 * Math.sin((s - 30) / 68 * Math.PI) : 0), roll = (s > 24 && s < 98 ? .035 * Math.sin((s - 24) / 74 * Math.PI * 2) : 0) + (z > 0 ? z * .1 : 0);
   const tx = cx * foc, tz = cz * foc, sh = kick * d * .0016 * Math.sin(s * 9); cam.position.set(tx + Math.sin(roll) * d * .16 + sh, d * Math.cos(tilt), tz + d * Math.sin(tilt)); cam.up.set(Math.sin(roll * .35), 0, -1).normalize(); if (tilt > .02) cam.up.set(Math.sin(roll * .35), Math.sin(tilt), -Math.cos(tilt)); cam.lookAt(tx + sh, 0, tz);
