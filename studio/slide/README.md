@@ -24,7 +24,7 @@
 npm install
 sudo apt-get install -y fluidsynth musescore-general-soundfont ffmpeg
 node check.mjs                   # 手順どおりに解けるかを確認
-node render.mjs                  # → out/sagrada.mp4, sagrada_ja.mp4, sagrada_en.mp4
+node render.mjs                  # → out/sagrada.mp4 と、声のある言語の版
 node render.mjs --still 0,9.6    # 静止画だけ確認
 node render.mjs --from 17.5       # 17.5秒以降の映像だけ描き直す
 node render.mjs --audio          # 映像はそのまま、音だけ作り直す
@@ -38,18 +38,19 @@ node render.mjs --audio          # 映像はそのまま、音だけ作り直す
 
 ## 声
 
-日本語は VOICEVOX（青山龍星）、英語は Kokoro（am_fenrir）。`VOICE_HOME` に次を置いて `python voice.py` を実行する。
+本命は Gemini の声（`voice.json` の `en_gemini` / `ja_gemini`）。
 
-- `ort/` … VOICEVOX ONNX Runtime 1.17.3 を展開したもの
-- `dic/` … Open JTalk 辞書 1.11 を展開したもの
-- `kokoro.onnx`, `voices.bin` … kokoro-onnx の model-files-v1.0
-- 環境変数 `VVM` … voicevox_vvm 0.16.4 の `15.vvm`
+```bash
+NODE_USE_ENV_PROXY=1 GEMINI_API_KEY=… node voice_gemini.mjs en_gemini --takes 3
+node render.mjs --audio --lang none,en_gemini
+```
 
-Python には `voicevox_core` 0.16.4、`kokoro-onnx`、`soundfile` が要る。
+- 演技の指示は `act`、枠の長さ（秒）は `max` に書く
+- Gemini 3.8 の TTS は渡した文をすべて台詞として読む。演技の指示は `speechMetadata.style` に分けて渡す
+- 録った声は、台詞を伏せたまま別のモデルに聴き取らせて照合する。言葉が違うテイクは採用しない
+- 無料枠は1モデル1日10回まで（2026年12月時点）。`TTS_MODEL` でモデルを替えられる
 
-青山龍星は、個人ならクレジット表記で商用利用できる。企業が関わる場合は事前確認が要る。日本語版の概要欄に必ず書く:
-
-> VOICEVOX:青山龍星
+比較用に、VOICEVOX（青山龍星）と Kokoro（am_fenrir）で作る `voice.py` も残してある。`VOICE_HOME` に VOICEVOX ONNX Runtime 1.17.3（`ort/`）、Open JTalk 辞書 1.11（`dic/`）、kokoro-onnx の `kokoro.onnx` と `voices.bin` を、`VVM` に voicevox_vvm 0.16.4 の `15.vvm` を指定する。VOICEVOX の声を使う場合は、概要欄に「VOICEVOX:青山龍星」と書く（個人は商用可、企業が関わる場合は事前確認が要る）。
 
 ## 写真
 

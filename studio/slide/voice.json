@@ -20,23 +20,23 @@
     { "step": 134, "max": 1.9, "speed": 1.1, "text": "How many seconds did you need?" }
   ],
   "ja_gemini": [
-    { "step": 1, "max": 1.75, "act": "Low, smug and playful, a cocky smirk. A dare to the viewer.", "text": "これ分かったら、天才。" },
-    { "step": 21, "max": 2.95, "act": "Big hype game-show energy, then drop to a teasing, menacing tone on the last sentence. Fast.", "text": "5184ピース。ここで当てたら、化け物。" },
-    { "step": 47, "max": 1.5, "act": "Half-laughing in disbelief, mocking the listener like a friend who is winning.", "text": "え、まだ分かんないの？" },
-    { "step": 69, "max": 1.5, "act": "A reluctant, amused sigh, as if doing the listener a huge favour. Playfully condescending.", "text": "しょうがないなぁ。ヒントね。" },
-    { "step": 85, "max": 1.5, "act": "Rising excitement and impatience, teasing, almost shouting.", "text": "さすがに、もう見えたよね？" },
-    { "step": 100, "max": 0.8, "act": "An intense, breathy near-whisper full of suspense. Drawn out, unfinished.", "text": "正解は…" },
-    { "step": 113, "max": 1.7, "act": "Triumphant, euphoric announcer shout, huge and proud.", "text": "サグラダ・ファミリア！" },
-    { "step": 134, "max": 1.9, "act": "Casual, cheeky and challenging, a knowing grin. Quick.", "text": "何秒で分かった？コメントで！" }
+    { "step": 1, "max": 2.0, "act": "in a low, smug, cocky voice with a smirk, like a dare", "text": "これ分かったら、天才。" },
+    { "step": 21, "max": 2.85, "act": "fast, in a hyped game-show host voice, then teasing and menacing on the last sentence", "text": "ごせんピース！当てたら、化け物！" },
+    { "step": 47, "max": 2.05, "act": "with a quick scoff, in mocking disbelief", "text": "え、まだ分かんないの？" },
+    { "step": 69, "max": 1.85, "act": "with playful, smug condescension", "text": "じゃあ、ヒントね。" },
+    { "step": 85, "max": 1.65, "act": "excited, impatient and teasing, almost shouting", "text": "さすがに、もう見えたよね？" },
+    { "step": 100, "max": 0.9, "act": "in an intense, breathy whisper full of suspense", "text": "正解は…" },
+    { "step": 113, "max": 2.2, "act": "as a triumphant, euphoric stadium announcer, shouting", "text": "サグラダ・ファミリア！" },
+    { "step": 134, "max": 2.1, "act": "quickly, in a cheeky, challenging voice with a knowing grin", "text": "何秒で分かった？コメントで！" }
   ],
   "en_gemini": [
-    { "step": 1, "max": 1.75, "act": "Low, smug and playful, a cocky smirk. A dare to the viewer.", "text": "Guess this, and you're a genius." },
-    { "step": 21, "max": 2.95, "act": "Big hype game-show energy, then drop to a teasing, menacing tone on the last sentence. Fast.", "text": "Five thousand pieces. Nobody gets it this early." },
-    { "step": 47, "max": 1.5, "act": "Half-laughing in disbelief, mocking the listener like a friend who is winning.", "text": "Wait... still nothing?" },
-    { "step": 69, "max": 1.5, "act": "A reluctant, amused sigh, as if doing the listener a huge favour. Playfully condescending.", "text": "Fine. Here's a hint." },
-    { "step": 85, "max": 1.5, "act": "Rising excitement and impatience, teasing, almost shouting.", "text": "Come on, you see it now!" },
-    { "step": 100, "max": 0.8, "act": "An intense, breathy near-whisper full of suspense. Drawn out, unfinished.", "text": "And it's..." },
-    { "step": 113, "max": 1.7, "act": "Triumphant, euphoric announcer shout, huge and proud.", "text": "Sagrada Família!" },
-    { "step": 134, "max": 1.9, "act": "Casual, cheeky and challenging, a knowing grin. Quick.", "text": "How many seconds did you need?" }
+    { "step": 1, "max": 2.0, "act": "in a low, smug, cocky voice with a smirk, like a dare", "text": "Guess this, and you're a genius." },
+    { "step": 21, "max": 2.85, "act": "fast, in a hyped game-show host voice, then teasing and menacing on the last sentence", "text": "Five thousand pieces. Nobody gets it this early." },
+    { "step": 47, "max": 2.05, "act": "with a quick scoff, in mocking disbelief", "text": "Wait... still nothing?" },
+    { "step": 69, "max": 1.85, "act": "dismissively, playfully condescending, like doing a favour", "text": "Fine. Here's a hint." },
+    { "step": 85, "max": 1.65, "act": "excited, impatient and teasing, almost shouting", "text": "Come on, you see it now!" },
+    { "step": 100, "max": 0.9, "act": "in an intense, breathy whisper full of suspense", "text": "And it's..." },
+    { "step": 113, "max": 2.2, "act": "as a triumphant, euphoric stadium announcer, shouting", "text": "Sagrada Família!" },
+    { "step": 134, "max": 2.1, "act": "quickly, in a cheeky, challenging voice with a knowing grin", "text": "How many seconds did you need?" }
   ]
 }
