@@ -1,0 +1,88 @@
+# One Tile Left — チャンネル開設キット
+
+## 基本情報
+
+| 項目 | 内容 |
+|---|---|
+| 名前 | `One Tile Left` |
+| ハンドル | `@OneTileLeft`（2026-12-25 時点で空き。埋まっていたら `@OneTileLeftGame`） |
+| アイコン | `icon.png` |
+| バナー | `banner.png` |
+| 動画の言語 | 英語 |
+| 視聴者 | 「いいえ、子ども向けではありません」 |
+
+### 説明文
+
+```
+5,000 tiles. One photo. Can you name the place before the last tile lands?
+
+Every video starts as pure chaos and slides into a real place on Earth.
+No text. No clues. Just you, the clicks, and a voice that thinks you can't do it.
+
+Comment how many seconds you needed. Be honest.
+```
+
+### チャンネルのキーワード
+
+```
+guess the place, sliding puzzle, satisfying, geography quiz, landmarks, puzzle shorts, guess the landmark, oddly satisfying
+```
+
+## 1本目
+
+ファイル: `sagrada_en_gemini.mp4`
+
+### タイトル（答えは書かない）
+
+```
+Name this place before the last tile lands 🧩
+```
+
+### 説明欄
+
+```
+5,184 tiles. How many seconds did you need? 👇
+
+#guesstheplace #satisfying #puzzle
+
+.
+.
+.
+Photo credit (spoiler!)
+"Fachada de la Sagrada Familia - 2026 - a" by ProtoplasmaKid, CC BY 4.0, via Wikimedia Commons (cropped, color-adjusted, animated)
+https://commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg
+https://creativecommons.org/licenses/by/4.0/
+```
+
+### 固定コメント
+
+```
+Under 9 seconds = genius. Over 11 = we need to talk. What was your time? ⏱️
+```
+
+タグ欄に答え（Sagrada Familia、Barcelona）は入れない。
+
+## 投稿の型
+
+- 題名に答えを書かない。最初の1秒で「当ててみろ」と伝わるようにする
+- 声・音・牌の動きは共通、場所と中盤の見せ場は毎回変える（同じ型の量産と見なされるのを避けるため）
+- 写真は商用利用と加工ができるもの（CC0 / CC BY）だけを使い、必ずクレジットを書く。CC BY-SA は動画の扱いを確認してから
+- 建物の写真は、写真の権利とは別に建物側の権利も国ごとに確かめる（例: エッフェル塔の夜の照明は避ける）
+
+## 次の題材の候補
+
+| 場所 | 選ぶ理由 | 難しさ |
+|---|---|---|
+| ギザのピラミッド | 誰でも知っている。砂と空だけなので終盤まで分からない | 中 |
+| 富士山 | 色数が少なく、形が出た瞬間に分かる | 中 |
+| マチュピチュ | 緑と石が混ざり、断片では見当がつかない | 高 |
+| タージ・マハル | 左右対称で、揃う瞬間が気持ちいい | 低 |
+| ノイシュヴァンシュタイン城 | 「あの城」と思い出せる快感がある | 中 |
+
+## 見る数字
+
+3本出したら、YouTube Studio で次を比べて4本目を決める。
+
+- 「視聴を選んだ割合」: 低ければ冒頭2秒を直す
+- 視聴者維持率のグラフ: 落ちる場所があれば、その場面を短くするか差し替える
+- コメント数: 少なければ最後の問いかけを変える
