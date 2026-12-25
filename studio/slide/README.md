@@ -1,17 +1,54 @@
 # slide — 5,184枚のスライドパズル
 
-54×96 = 5,184枚のスライドパズルが拍に合わせて揃い、1枚の写真になる縦型ショート（文字なし・16.9秒・ループ）。
+54×96 = 5,184枚のスライドパズルが拍に合わせて揃い、1枚の写真になる縦型ショート（画面の文字なし・18.75秒・ループ）。同じ映像から、声なし・日本語・英語の3本を作る。
+
+## 流れ（1ステップ = 128BPM の16分音符）
+
+| ステップ | 映像 | 狙い |
+|---|---|---|
+| 0–16 | 1枚ずつ、だんだん速く | ルールを一目で伝える |
+| 16–30 | 一斉に跳ねて引く | 枚数で驚かせる |
+| 30–47 | ピラミッド状の輪が逆回転 | 動きを変えて中だるみを防ぐ |
+| 47–59 | 牌の波の上を低空飛行 | カメラを変える |
+| 59–66 | 牌が浮き、音が消える → 叩きつけ | 緩急の底と山 |
+| 66–84 | 大ブロックどうしが噛み合う | 断片でヒントを出す |
+| 84–99 | ゆがみが拍ごとに収まる | 追い込み |
+| 99–108 | 音が消え、最後の1枚 | ため |
+| 108–139 | 写真から建物が立体になってせり上がる | 正解の見せ場 |
+| 139–150 | 継ぎ目の消えた1枚の写真 | 答え合わせ |
+| 150–160 | 崩れて冒頭へ | ループ |
+
+## 使い方
 
 ```bash
 npm install
-node render.mjs                  # → out/sagrada.mp4（1080×1920 / 30fps）
+sudo apt-get install -y fluidsynth musescore-general-soundfont ffmpeg
+node check.mjs                   # 手順どおりに解けるかを確認
+node render.mjs                  # → out/sagrada.mp4, sagrada_ja.mp4, sagrada_en.mp4
 node render.mjs --still 0,9.6    # 静止画だけ確認
+node render.mjs --audio          # 映像はそのまま、音だけ作り直す
 ```
 
-- `timeline.mjs` … 128BPM の16分音符で書いた時間表と、パズルの手順。完成形から逆に崩して作るので必ず解ける
-- `stage.js` … 牌・カメラ・光（Three.js）
-- `audio.mjs` … 牌の音・伴奏・鐘。すべて数式で合成し、素材音源は使わない
-- `render.mjs` … 書き出し
+- `timeline.mjs` … 時間表とパズルの手順。完成形から逆に崩して作るので必ず解ける
+- `stage.js` … 牌・カメラ・光・立体（Three.js）
+- `audio.mjs` … 牌の音（数式で合成）と全体のミックス
+- `music.mjs` … 伴奏の譜面。fluidsynth と MuseScore General（MIT）で楽器の音にする
+- `voice.json` / `voice.py` … 煽りの台本と読み上げ
+
+## 声
+
+日本語は VOICEVOX（青山龍星）、英語は Kokoro（am_fenrir）。`VOICE_HOME` に次を置いて `python voice.py` を実行する。
+
+- `ort/` … VOICEVOX ONNX Runtime 1.17.3 を展開したもの
+- `dic/` … Open JTalk 辞書 1.11 を展開したもの
+- `kokoro.onnx`, `voices.bin` … kokoro-onnx の model-files-v1.0
+- 環境変数 `VVM` … voicevox_vvm 0.16.4 の `15.vvm`
+
+Python には `voicevox_core` 0.16.4、`kokoro-onnx`、`soundfile` が要る。
+
+青山龍星は、個人ならクレジット表記で商用利用できる。企業が関わる場合は事前確認が要る。日本語版の概要欄に必ず書く:
+
+> VOICEVOX:青山龍星
 
 ## 写真
 
@@ -21,10 +58,10 @@ node render.mjs --still 0,9.6    # 静止画だけ確認
 |---|---|---|---|
 | `photo/sagrada.jpg` | [Fachada de la Sagrada Familia - 2026 - a.jpg](https://commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg) | ProtoplasmaKid | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-投稿の概要欄に必ず書く:
+どの版でも、投稿の概要欄に必ず書く:
 
 > Photo: "Fachada de la Sagrada Familia - 2026 - a" by ProtoplasmaKid, CC BY 4.0, via Wikimedia Commons (cropped, color-adjusted, animated)
 
 ## 写真を替えるとき
 
-`timeline.mjs` の `HOLE`（最後の1枚が入るマス）を写真の見せ場に合わせ、`CROP_X`（切り出しの左端、写真幅に対する割合）でその中心にマスを合わせる。
+`timeline.mjs` の `HOLE`（最後の1枚が入るマス）を写真の見せ場に合わせ、`CROP_X`（切り出しの左端、写真幅に対する割合）でその中心にマスを合わせる。 立体の範囲は `stage.js` の `RELIEF` の輪郭（`poly`）で決まる。

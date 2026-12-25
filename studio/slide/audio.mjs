@@ -1,40 +1,55 @@
-// 効果音・伴奏・鐘をすべて数式で合成する（素材音源なし）。
-import fs from 'node:fs'; import * as T from './timeline.mjs';
-const SR = 48000, TAU = Math.PI * 2, P5 = [0, 2, 4, 7, 9], note = i => 293.66 * 2 ** ((12 * Math.floor(i / 5) + P5[((i % 5) + 5) % 5]) / 12), S = n => n * T.STEP, { rnd } = T;
-export function renderAudio(file) {
-  const N = Math.round(T.END * SR), ch = [new Float32Array(N), new Float32Array(N)]; let sd = 7; const nz = () => ((sd = (sd * 1103515245 + 12345) & 0x7fffffff) / 0x3fffffff) - 1;
-  // 末尾を越えた余韻は先頭へ回す → ループの継ぎ目が消える
-  const add = (t, dur, pan, f) => { const s = Math.round(t * SR), n = dur * SR | 0, l = Math.cos((pan + 1) * Math.PI / 4), r = Math.sin((pan + 1) * Math.PI / 4); for (let i = 0; i < n; i++) { const v = f(i / SR), j = (s + i + N) % N; ch[0][j] += v * l; ch[1][j] += v * r; } };
+// 牌の音（数式で合成）＋伴奏（music.mjs）＋煽りの声（voice/）を混ぜる。
+import fs from 'node:fs'; import path from 'node:path'; import { spawnSync } from 'node:child_process'; import * as T from './timeline.mjs'; import { renderMusic } from './music.mjs';
+const SR = 48000, TAU = Math.PI * 2, P5 = [0, 2, 4, 7, 9], note = i => 293.66 * 2 ** ((12 * Math.floor(i / 5) + P5[((i % 5) + 5) % 5]) / 12), S = n => n * T.STEP, { rnd } = T, N = Math.round(T.END * SR), DIR = import.meta.dirname;
+const cl = x => Math.min(1, Math.max(0, x)), bus = () => [new Float32Array(N), new Float32Array(N)]; let sd = 7; const nz = () => ((sd = (sd * 1103515245 + 12345) & 0x7fffffff) / 0x3fffffff) - 1;
+// 末尾を越えた余韻は先頭へ回す → ループの継ぎ目が消える
+const adder = ch => (t, dur, pan, f) => { const s = Math.round(t * SR), n = dur * SR | 0, l = Math.cos((pan + 1) * Math.PI / 4), r = Math.sin((pan + 1) * Math.PI / 4); for (let i = 0; i < n; i++) { const v = f(i / SR), j = (s + i + N) % N; ch[0][j] += v * l; ch[1][j] += v * r; } };
+function tiles() {
+  const ch = bus(), add = adder(ch);
   const clack = (t, f, a, pan = 0, dec = 60) => { const p = rnd(t * 999 + f) * TAU; add(t, Math.min(.5, 7 / dec), pan, x => { const e = Math.exp(-x * dec); return a * (e * Math.sin(TAU * f * x + p) + .6 * e * e * Math.sin(TAU * f * 2.76 * x) + .3 * e ** 4 * Math.sin(TAU * f * 5.4 * x) + .55 * Math.exp(-x * 1700) * nz()) * Math.min(1, x * 5000); }); };
-  const body = (t, a) => add(t, .3, 0, x => a * (Math.exp(-x * 24) * Math.sin(TAU * (78 * x + 3 * (1 - Math.exp(-x * 45)))) + .5 * Math.exp(-x * 60) * Math.sin(TAU * 410 * x)));
-  const pluck = (t, f, a, pan = 0) => { const n = Math.round(SR / f), b = Float32Array.from({ length: n }, nz); for (let i = 0, p = 0; i < n; i++) p = b[i] = .55 * b[i] + .45 * p; let j = 0; add(t, 1.5, pan, () => { const v = b[j], q = (j + 1) % n; b[j] = .498 * (b[j] + b[q]); j = q; return v * a; }); };
-  const bell = (t, f, a, pan = 0, len = 4) => { for (const [r, g, d] of [[.5, .5, .6], [1, 1, 1], [1.19, .55, 1.3], [1.5, .35, 1.6], [2, .6, 1.9], [2.52, .28, 2.8], [3.01, .2, 3.6], [4.1, .12, 5]]) add(t, len, pan, x => a * g * Math.exp(-x * d * 1.15) * Math.sin(TAU * f * r * (1 + (rnd(r) - .5) * .002) * x) * Math.min(1, x * 700)); add(t, .03, pan, x => a * .8 * Math.exp(-x * 260) * nz()); };
+  const body = (t, a, f = 78) => add(t, .5, 0, x => a * (Math.exp(-x * 20) * Math.sin(TAU * (f * x + 3 * (1 - Math.exp(-x * 45)))) + .5 * Math.exp(-x * 60) * Math.sin(TAU * 410 * x)));
   const slide = (t, d, a, pan) => { let l = 0; add(t, d, pan, x => { const u = x / d; l += .25 * (nz() - l); return a * l * Math.sin(Math.PI * u) ** 1.2 * (.7 + .3 * Math.sin(TAU * 55 * x)); }); };
-  // 1枚ずつ: スッ…カチッ
-  T.SINGLES.forEach((s, i) => { slide(S(s - 1.7), S(1.7), .35, (i % 3 - 1) * .3); clack(S(s), 1180 * [1, 1.122, 1.26, 1.5, 1.68, 2][i], .5, (i % 3 - 1) * .3, 48); clack(S(s) + .004, 330, .3, 0, 60); body(S(s), .45); });
-  // 大群: ジャラララ（列が通過するたびの爪音）→ ガチャッ（全列が拍で止まる）
-  T.BULK.forEach((s, i) => {
-    const d = S(T.durOf(i)), late = i > 28, big = .55 + .45 * Math.min(1, i / 16), n = Math.round(26 + 34 * Math.min(1, i / 18)); slide(S(s) - d, d, .28 * big, 0);
-    for (let j = 0; j < n; j++) { const u = .12 + .82 * (j + rnd(j + i * 60)) / n; clack(S(s) - d + d * u, note(9 + (i % 5) + Math.floor(u * 6)) * (1 + .01 * rnd(j)), .055 * Math.sin(Math.PI * u) + .012, (rnd(j * 5 + i) - .5) * 1.7, 170); }
-    for (let j = 0; j < 16; j++) clack(S(s) + .013 * rnd(j + i * 17), note(5 + [0, 1, 2, 4, 5, 7][j % 6] + (i % 4)) * (1 + .006 * rnd(j)), .13 * big, (rnd(j + i) - .5) * 1.5, 62); body(S(s), (late ? 1 : .75) * big);
+  T.SINGLES.forEach((s, i) => { const d = Math.min(1.7, (s - (i ? T.SINGLES[i - 1] : 0)) * .92), p = (i % 3 - 1) * .3; slide(S(s - d), S(d), .35, p); clack(S(s), note(9 + i), .5, p, 48); clack(S(s) + .004, 330, .3, 0, 60); body(S(s), .4); });
+  T.MOVES.forEach((m, i) => {
+    const s = m.step, d = S(T.durOf(i)), ring = m.kind === 'ring', block = m.phase === 'block', slam = s === T.SLAM, warp = m.phase === 'warp', n = slam ? 20 : ring ? 64 : block ? 10 : 46;
+    slide(S(s) - d, d, block ? .6 : .26, 0);
+    for (let j = 0; j < n; j++) { const u = .1 + .84 * (j + rnd(j + i * 60)) / n; clack(S(s) - d + d * u, note((ring ? 12 + (j % 5) : 9 + (i % 5) + Math.floor(u * 6))), .055 * Math.sin(Math.PI * u) + .012, ring ? Math.sin(u * TAU * 1.5 + i) * .95 : (rnd(j * 5 + i) - .5) * 1.7, 170); }
+    if (block) for (let j = 0; j < 7; j++) { clack(S(s) + .02 * rnd(j + i * 9), 190 + 60 * j, .3, (rnd(j + i) - .5) * 1.4, 26); } // 重い塊どうしが噛み合う
+    for (let j = 0; j < (slam ? 40 : 16); j++) clack(S(s) + (slam ? .035 : .013) * rnd(j + i * 17), note((warp ? 5 + i - 17 : 5) + [0, 1, 2, 4, 5, 7][j % 6]), slam ? .16 : .13, (rnd(j + i) - .5) * 1.6, 62); body(S(s), slam ? 1.6 : block ? 1.2 : .8, block || slam ? 52 : 78);
   });
-  // 伴奏: 3-3-2。終盤へ厚くなり、最後の1枚の前で全部消える
-  const bass = [73.42, 73.42, 98, 110], riff = [0, 2, 4, 5, 4, 2, 5, 7, 5, 4, 2, 1]; let n = 0;
-  for (let b = 0; b < T.STEPS; b++) {
-    const t = S(b), m = b % 8, full = b >= 110; if (b >= 100 && b < 110) continue; if (b >= 135) continue; const lv = b < 18 ? .45 : Math.min(1, .6 + b / 160);
-    if (b >= 18 && m % 4 === 0) add(t, .28, 0, x => .42 * lv * Math.exp(-x * 17) * Math.sin(TAU * (50 * x + 4 * (1 - Math.exp(-x * 36)))));
-    if (m === 0 || m === 3 || m === 6) { pluck(t, bass[(b >> 4) % 4] * (m === 6 ? 2 : 1), .27 * lv); pluck(t, note(riff[n++ % 12] + (full || b > 64 ? 5 : 0)), .12 * lv, n % 2 ? .4 : -.4); }
-    if (b >= 32) add(t, .05, .3, x => .035 * lv * [1, .4, .7, .4][b % 4] * Math.exp(-x * 120) * nz());
-  }
-  for (let b = 66; b < 98; b++) add(S(b), .06, b % 2 ? .3 : -.3, x => .004 * (b - 62) * Math.exp(-x * 80) * nz()); // 盛り上げ
-  // 静寂 → 鼓動2つ → カチッ → 鐘
-  for (const b of [102, 104, 106]) { body(S(b), .5); body(S(b) + .13, .3); }
-  add(S(101.5), S(5), 0, x => .035 * Math.sin(Math.PI * x / S(5)) * (Math.sin(TAU * 1174.7 * x) + Math.sin(TAU * 1181 * x) + .5 * Math.sin(TAU * 1760 * x)));
-  clack(S(T.LAST), 1760, .75, 0, 34); clack(S(T.LAST) + .003, 520, .55, 0, 45); body(S(T.LAST), 1);
-  bell(S(T.GLOW), note(-5), .3, 0, 6); bell(S(110), note(5), .17, 0); [[112, 7, .3], [114, 9, -.3], [116, 10, .2], [119, 9, -.2], [120, 12, .3], [122, 10, -.3], [124, 7, .1], [128, 5, 0], [130, 9, -.2], [132, 10, .2]].forEach(([b, k, p]) => bell(S(b), note(k), .11, p, 3)); add(S(T.GLOW), 2.4, 0, x => .15 * Math.exp(-x * 2.1) * nz() * Math.min(1, x * 40));
-  // 崩れて冒頭へ
-  slide(S(T.OUT), S(8.6), .55, 0); for (let j = 0; j < 260; j++) { const u = rnd(j * 3.1); clack(S(T.OUT + 1 + 8 * u), note(16 - Math.floor(u * 9) + (j % 3)), .035, (rnd(j) - .5) * 1.8, 130); }
-  const D = [[.0113, .17], [.0197, .14], [.0311, .11], [.0473, .08], [.0731, .05]], w = ch.map(c => c.slice()); for (const [d, a] of D) { const k = d * SR | 0; for (let i = 0; i < N; i++) { const j = (i - k + N) % N; ch[0][i] += a * w[1][j]; ch[1][i] += a * w[0][j]; } }
-  let pk = 0; for (const c of ch) for (let i = 0; i < N; i++) { c[i] = Math.tanh(c[i] * 1.15); pk = Math.max(pk, Math.abs(c[i])); }
-  const b = Buffer.alloc(44 + N * 4); b.write('RIFF', 0); b.writeUInt32LE(36 + N * 4, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(2, 22); b.writeUInt32LE(SR, 24); b.writeUInt32LE(SR * 4, 28); b.writeUInt16LE(4, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(N * 4, 40); for (let i = 0; i < N; i++) { b.writeInt16LE(ch[0][i] / pk * 29000 | 0, 44 + i * 4); b.writeInt16LE(ch[1][i] / pk * 29000 | 0, 46 + i * 4); } fs.writeFileSync(file, b);
+  clack(S(T.LAST), 1760, .8, 0, 34); clack(S(T.LAST) + .003, 520, .6, 0, 45);
+  for (let j = 0; j < 130; j++) { const u = j / 130; clack(S(T.RISE + u * 13), note(3 + Math.floor(u * 17) + (j % 3)), .07, (rnd(j) - .5) * 1.6, 70); } // 大聖堂がせり上がる
+  for (let j = 0; j < 70; j++) { const u = j / 70; clack(S(T.SINK + 1 + u * 6), note(18 - Math.floor(u * 9) + (j % 2)), .045, (rnd(j) - .5) * 1.6, 90); }
+  slide(S(T.OUT), S(8.6), .5, 0); for (let j = 0; j < 260; j++) { const u = rnd(j * 3.1); clack(S(T.OUT + 1 + 8 * u), note(16 - Math.floor(u * 9) + (j % 3)), .035, (rnd(j) - .5) * 1.8, 130); }
+  return ch;
 }
+// 低音・和音の厚み・上昇音・衝撃音（電子音の層）
+function synth() {
+  const ch = bus(), add = adder(ch), hz = k => 440 * 2 ** ((k - 69) / 12);
+  const saw = (s, len, ks, a, bright) => { for (const k of ks) for (let v = 0; v < 6; v++) { const f = hz(k) * 2 ** ((v - 2.5) * 9 / 1200); let p = rnd(v + k * 7), l1 = 0, l2 = 0; add(S(s), S(len) + .12, (v - 2.5) / 3, x => { p += f / SR; if (p > 1) p -= 1; const c = Math.min(.6, (bright(x) * TAU) / SR); let y = p * 2 - 1; if (p < f / SR) y *= .5; l1 += c * (y - l1); l2 += c * (l1 - l2); return a * l2 * Math.min(1, x * 60) * cl((S(len) + .12 - x) / .12); }); } };
+  const sub = (s, len, k, a) => add(S(s), S(len), 0, x => a * (.45 * Math.sin(TAU * hz(k) * x) + .3 * Math.sin(TAU * hz(k) * 2 * x) + .16 * Math.sin(TAU * hz(k) * 3 * x)) * Math.min(1, x * 200) * cl((S(len) - x) / .03));
+  const riser = (a, b, g) => { let l = 0, hp = 0; const d = S(b - a); add(S(a), d, 0, x => { const u = x / d, c = .02 + .5 * u * u; l += c * (nz() - l); hp += .02 * (l - hp); return g * u ** 2.4 * ((l - hp) + .25 * Math.sin(TAU * (180 * x + 520 * x * u * u))); }); };
+  const boom = (s, g) => { add(S(s), 2.6, 0, x => g * Math.exp(-x * 1.9) * Math.sin(TAU * (34 * x + 6 * (1 - Math.exp(-x * 14))))); let l = 0; add(S(s), 1.6, 0, x => { l += .35 * Math.exp(-x * 3) * (nz() - l); return g * .8 * Math.exp(-x * 3.2) * l; }); };
+  for (const [a, b, k, c] of [[16, 24, 26, [50, 57]], [24, 32, 34, [50, 58]], [32, 40, 29, [53, 57]], [40, 48, 24, [52, 55]], [66, 72, 26, [50, 57, 65]], [72, 78, 34, [50, 58, 65]], [78, 84, 31, [50, 55, 62]], [84, 88, 33, [49, 57, 64]], [88, 92, 34, [50, 58, 65]], [92, 96, 36, [52, 60, 67]], [96, 99, 33, [55, 61, 69]]]) { sub(a, b - a, k < 28 ? k + 12 : k, .3); saw(a, b - a, c, .05, x => a >= 84 ? 900 + 5200 * (S(a - 84) + x) / S(15) : 1500 + 700 * Math.sin(x * 9)); }
+  for (const [a, b, k, c] of [[108, 116, 38, [50, 57, 62, 66, 74]], [116, 120, 37, [49, 57, 64, 69, 73]], [120, 124, 35, [47, 54, 62, 66, 74]], [124, 132, 31, [50, 55, 62, 67, 71]], [132, 136, 33, [52, 57, 61, 69, 76]], [136, 140, 31, [50, 55, 62, 67, 74]], [140, 150, 38, [50, 57, 62, 69, 74]]]) { sub(a, b - a, k, .32); saw(a, b - a, c, .05, () => 4200); }
+  riser(6, 16, .5); riser(59, 66, .8); riser(86, 99, .7); riser(154, 160, .25); boom(16, .7); boom(66, 1); boom(108, 1); boom(124, .6);
+  add(S(59), S(1), 0, () => 0); return ch;
+}
+const load = f => { const r = spawnSync('ffmpeg', ['-v', 'error', '-i', f, '-af', 'highpass=f=95,equalizer=f=3200:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=4:attack=4:release=90:makeup=2.2', '-ac', '1', '-ar', SR, '-f', 'f32le', '-'].map(String), { maxBuffer: 1 << 28 }); return new Float32Array(r.stdout.buffer.slice(r.stdout.byteOffset, r.stdout.byteOffset + r.stdout.length)); };
+let base; // 伴奏と牌の音は言語によらず同じ
+export function renderAudio(file, lang) {
+  base ??= { sfx: tiles(), syn: synth(), mus: renderMusic(path.dirname(file)) };
+  const lines = lang ? JSON.parse(fs.readFileSync(path.join(DIR, 'voice.json')))[lang] : [], vo = new Float32Array(N), duck = new Float32Array(N).fill(1), pump = new Float32Array(N).fill(1), gate = new Float32Array(N).fill(1);
+  lines.forEach((l, i) => { const a = load(path.join(DIR, 'voice', `${lang}_${i}.wav`)), s = Math.round(S(l.step) * SR); let e = 0; for (const v of a) e += v * v; const g = .17 / Math.sqrt(e / a.length); for (let j = 0; j < a.length; j++) vo[(s + j) % N] += Math.tanh(a[j] * g * 1.1) ; for (let j = -2400; j < a.length + 7200; j++) { const k = (s + j + N) % N, d = j < 0 ? 1 + j / 2400 : j < a.length ? 1 : 1 - (j - a.length) / 7200; duck[k] = Math.min(duck[k], 1 - .5 * d); } });
+  for (let b = 16; b < 151; b += 4) if ((b < 48 || b >= 66) && !(b >= 99 && b < 108)) { const s = S(b) * SR | 0; for (let i = 0; i < S(4) * SR; i++) pump[s + i] = Math.min(pump[s + i], 1 - .6 * Math.exp(-i / SR * 9)); }
+  for (const [a, b] of [[59.2, 66], [99.3, 108]]) for (let i = S(a) * SR | 0; i < S(b) * SR; i++) gate[i] = Math.max(.12, 1 - (i / SR - S(a)) * 9) + (a > 90 ? .4 * cl((i / SR - S(a)) * 3) : 0);
+  const { sfx, syn, mus } = base, out = bus();
+  for (let c = 0; c < 2; c++) { const o = out[c];
+    for (const [n, g, p] of [['drums', 1.05, 0], ['low', .8, .8], ['high', 1.75, .3]]) { const m = mus[n]; for (let i = 0; i * 2 + c < m.length && i < N * 1.2; i++) { const k = i % N; o[k] += m[i * 2 + c] * MUS * g * (1 - p + p * pump[k]) * gate[k] * duck[k] * swell(k / SR / T.STEP); } }
+    for (let i = 0; i < N; i++) o[i] += syn[c][i] * .4 * (1 - .8 * (1 - pump[i])) * duck[i] + sfx[c][i] * .42 * (.45 + .55 * duck[i]) + vo[i] * 1.5; }
+  let e = 0; for (const o of out) for (const v of o) e += v * v; const G = .165 / Math.sqrt(e / N / 2); // ならして、軽く歪ませて止める
+  const b = Buffer.alloc(44 + N * 4); b.write('RIFF', 0); b.writeUInt32LE(36 + N * 4, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(2, 22); b.writeUInt32LE(SR, 24); b.writeUInt32LE(SR * 4, 28); b.writeUInt16LE(4, 32); b.writeUInt16LE(16, 34); b.write('data', 36); b.writeUInt32LE(N * 4, 40);
+  let env = 1; const look = 240; for (let i = 0; i < N; i++) { let pk = 0; const j = (i + look) % N; pk = Math.max(Math.abs(out[0][j]), Math.abs(out[1][j])) * G; const want = pk > .86 ? .86 / pk : 1; env = want < env ? env + (want - env) * .02 : env + (1 - env) * .00012; for (let c = 0; c < 2; c++) { const v = out[c][i] * G * env, a = Math.abs(v), y = a < .7 ? v : Math.sign(v) * (.7 + .19 * Math.tanh((a - .7) / .19)); b.writeInt16LE(Math.round(y * 32767), 44 + i * 4 + c * 2); } } fs.writeFileSync(file, b);
+  const rms = x => Math.sqrt(x.reduce((s, v) => s + v * v, 0) / x.length).toFixed(4); if (process.env.LEVELS) console.log('rms', Object.entries(mus).map(([k, v]) => k + ' ' + rms(v)).join(' '), 'synth', rms(syn[0]), 'tiles', rms(sfx[0]), 'voice', rms(vo));
+}
+const MUS = 2.7, swell = s => s < 16 || (s > 48 && s < 59) ? 1.5 : 1; // 静かな場面を持ち上げる

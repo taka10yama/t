@@ -1,0 +1,22 @@
+{
+  "ja": [
+    { "step": 1,   "max": 1.75, "style": 13, "speed": 1.12, "text": "これ分かったら、天才。" },
+    { "step": 21,  "max": 2.95, "style": 81, "speed": 1.12, "text": "5184ピース。当てたら、化け物。" },
+    { "step": 47,  "max": 1.5,  "style": 82, "speed": 1.1,  "text": "まだ分かんないの？" },
+    { "step": 69,  "max": 1.5,  "style": 82, "speed": 1.1,  "text": "じゃあ、ヒントね。" },
+    { "step": 85,  "max": 1.5,  "style": 81, "speed": 1.15, "text": "さすがに、見えたよね？" },
+    { "step": 100, "max": 0.8,  "style": 13, "speed": 1.0,  "text": "正解は。" },
+    { "step": 113, "max": 1.7,  "style": 81, "speed": 1.0,  "text": "サグラダ・ファミリア！" },
+    { "step": 134, "max": 1.9,  "style": 13, "speed": 1.12, "text": "何秒で分かった？コメントで。" }
+  ],
+  "en": [
+    { "step": 1,   "max": 1.75, "speed": 1.1,  "text": "Guess this, and you're a genius." },
+    { "step": 21,  "max": 2.95, "speed": 1.1,  "text": "Five thousand pieces. Nobody gets it this early." },
+    { "step": 47,  "max": 1.5,  "speed": 1.08, "text": "Wait... still nothing?" },
+    { "step": 69,  "max": 1.5,  "speed": 1.05, "text": "Fine. Here's a hint." },
+    { "step": 85,  "max": 1.5,  "speed": 1.1,  "text": "Come on, you see it now!" },
+    { "step": 100, "max": 0.8,  "speed": 1.05, "text": "And it's..." },
+    { "step": 113, "max": 1.7,  "speed": 0.95, "text": "Sagrada Familia!" },
+    { "step": 134, "max": 1.9,  "speed": 1.1,  "text": "How many seconds did you need?" }
+  ]
+}
