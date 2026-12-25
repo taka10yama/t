@@ -52,6 +52,15 @@ node render.mjs --audio --lang none,en_gemini
 
 比較用に、VOICEVOX（青山龍星）と Kokoro（am_fenrir）で作る `voice.py` も残してある。`VOICE_HOME` に VOICEVOX ONNX Runtime 1.17.3（`ort/`）、Open JTalk 辞書 1.11（`dic/`）、kokoro-onnx の `kokoro.onnx` と `voices.bin` を、`VVM` に voicevox_vvm 0.16.4 の `15.vvm` を指定する。VOICEVOX の声を使う場合は、概要欄に「VOICEVOX:青山龍星」と書く（個人は商用可、企業が関わる場合は事前確認が要る）。
 
+## 投稿用ファイル
+
+YouTube・TikTok・Instagram で同じファイルを使う。元の動画は約 27 Mbps と重いので、約 14 Mbps に落とす。
+
+```bash
+ffmpeg -i out/sagrada_en_gemini.mp4 -c:v libx264 -preset fast -crf 21 -maxrate 14M -bufsize 20M \
+  -pix_fmt yuv420p -g 60 -c:a copy -movflags +faststart out/sagrada_post.mp4
+```
+
 ## 写真
 
 写真はリポジトリに入れない。次の場所に置く（縦2:3、幅1,900px以上）。

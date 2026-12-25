@@ -30,7 +30,7 @@ guess the place, sliding puzzle, satisfying, geography quiz, landmarks, puzzle s
 
 ## 1本目
 
-ファイル: `sagrada_en_gemini.mp4`
+ファイル: `sagrada_post.mp4`（全サービス共通。作り方は `studio/slide/README.md`）
 
 ### タイトル（答えは書かない）
 
@@ -61,6 +61,49 @@ Under 9 seconds = genius. Over 11 = we need to talk. What was your time? ⏱️
 ```
 
 タグ欄に答え（Sagrada Familia、Barcelona）は入れない。
+
+## TikTok と Instagram
+
+名前・アイコンは YouTube と同じにする。ハンドルは TikTok `@onetileleft`、Instagram `@onetileleft`（空きは登録画面で確認。埋まっていたら3つとも `onetileleftgame` に揃える）。動画は同じ `sagrada_post.mp4` を使い、他サービスのロゴが入った動画は載せない（書き出した元の動画を上げる）。
+
+### 自己紹介（TikTok / Instagram 共通）
+
+```
+5,000 tiles. One photo. Name the place 🧩
+Think you're fast? Prove it 👇
+```
+
+### TikTok の本文
+
+```
+How many seconds did you need? Be honest 🧩 #guesstheplace #satisfying #puzzle #geography
+
+.
+.
+.
+Photo (spoiler): "Fachada de la Sagrada Familia - 2026 - a" by ProtoplasmaKid, CC BY 4.0 (creativecommons.org/licenses/by/4.0), via Wikimedia Commons, commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg. Cropped, color-adjusted, animated.
+```
+
+### Instagram リールの本文
+
+```
+Under 9 seconds = genius. Send this to someone who'd need 15 🧩
+
+What was your time? 👇
+
+#guesstheplace #satisfying #puzzle #geographyquiz #travelquiz
+
+.
+.
+.
+Photo (spoiler): "Fachada de la Sagrada Familia - 2026 - a" by ProtoplasmaKid, CC BY 4.0 (creativecommons.org/licenses/by/4.0), via Wikimedia Commons, commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg. Cropped, color-adjusted, animated.
+```
+
+### 投稿画面で本人が決めること
+
+- 公開範囲、コメントの可否、TikTok の音楽使用の確認
+- AI 生成の表示。声は AI の合成音声なので、付けておくほうが無難
+- カバー画像は牌がばらばらの場面にする（正解の場面を選ばない）
 
 ## 投稿の型
 
