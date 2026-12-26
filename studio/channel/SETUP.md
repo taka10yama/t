@@ -146,6 +146,8 @@ Photo (spoiler): "Fachada de la Sagrada Familia - 2026 - a" by ProtoplasmaKid, C
 
 ## 次の題材の候補
 
+2本目の設計は [DOPAMINE.md](DOPAMINE.md) にある。
+
 | 場所 | 選ぶ理由 | 難しさ |
 |---|---|---|
 | ギザのピラミッド | 誰でも知っている。砂と空だけなので終盤まで分からない | 中 |
