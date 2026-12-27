@@ -28,7 +28,7 @@ node render.mjs --ep giza                  # → out/giza.mp4（声なし）と 
 node render.mjs --ep giza --still 3.9,14.2
 ```
 
-ギザの構成と狙いは `../channel/DOPAMINE.md`。
+3本目は `--ep liberty`（自由の女神）。構成と狙いは `../channel/DOPAMINE.md`。
 
 ## 使い方
 
@@ -81,8 +81,9 @@ ffmpeg -i out/sagrada_en_gemini.mp4 -c:v libx264 -preset fast -crf 21 -maxrate 1
 |---|---|---|---|
 | `photo/sagrada.jpg` | [Fachada de la Sagrada Familia - 2026 - a.jpg](https://commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg) | ProtoplasmaKid | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `photo/giza.jpg`（3840px 版） | [Giza and Pyramid of Khafra.jpg](https://commons.wikimedia.org/wiki/File:Giza_and_Pyramid_of_Khafra.jpg) | Radosław Botev（Fundacja Nomos） | [CC BY 3.0 PL](https://creativecommons.org/licenses/by/3.0/pl/) |
+| `photo/liberty.jpg`（1920px 版） | [Paris - Statue of Liberty Tour Eiffel - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Paris_-_Statue_of_Liberty_Tour_Eiffel_-_panoramio.jpg) | giggel | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
-どの版でも、投稿の概要欄に必ず書く（ギザの文は `../channel/SETUP.md`）:
+どの版でも、投稿の概要欄に必ず書く（2・3本目の文は `../channel/SETUP.md`）:
 
 > Photo: "Fachada de la Sagrada Familia - 2026 - a" by ProtoplasmaKid, CC BY 4.0, via Wikimedia Commons (cropped, color-adjusted, animated)
 

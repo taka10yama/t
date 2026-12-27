@@ -96,6 +96,40 @@ Be honest: desert or city — what did you picture? 🏜️🏙️
 
 ほかのサービスでは、1本目の本文の問いかけを「Wait for the last tile. 👀 Did you know THIS?」に、写真クレジットを上のものに替えて使う。タグ欄に答え（Pyramids、Giza、Cairo）は入れない。
 
+## 3本目（自由の女神）
+
+ファイル: `liberty_post.mp4`（19.7秒。全サービス共通）
+
+### タイトル（答えも、パリのことも書かない）
+
+```
+You'll get this one. And still be wrong. 🧩
+```
+
+### 説明欄
+
+```
+Say your answer BEFORE the last tile. 👀 Did it survive?
+
+#guesstheplace #satisfying #puzzle
+
+.
+.
+.
+Photo credit (spoiler!)
+"Paris - Statue of Liberty Tour Eiffel - panoramio" by giggel, CC BY 3.0, via Wikimedia Commons (cropped, color-adjusted, animated)
+https://commons.wikimedia.org/wiki/File:Paris_-_Statue_of_Liberty_Tour_Eiffel_-_panoramio.jpg
+https://creativecommons.org/licenses/by/3.0/
+```
+
+### 固定コメント
+
+```
+Who said New York? Be honest. 🗽
+```
+
+ほかのサービスでは、本文の問いかけと写真クレジットを上のものに替えて使う。タグ欄に答え（Statue of Liberty、Paris、Eiffel Tower）は入れない。
+
 ## TikTok・Instagram・Facebook・Threads
 
 投稿先は YouTube とこの4つ。X には出さない。
@@ -180,7 +214,7 @@ Photo (spoiler): "Fachada de la Sagrada Familia - 2026 - a" by ProtoplasmaKid, C
 
 ## 次の題材の候補
 
-2本目はギザで制作済み。設計は [DOPAMINE.md](DOPAMINE.md) にある。
+2本目（ギザ）と3本目（自由の女神）は制作済み。設計は [DOPAMINE.md](DOPAMINE.md) にある。
 
 | 場所 | 選ぶ理由 | 難しさ |
 |---|---|---|
