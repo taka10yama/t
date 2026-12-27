@@ -18,6 +18,18 @@
 | 139–150 | 継ぎ目の消えた1枚の写真 | 答え合わせ |
 | 150–160 | 崩れて冒頭へ | ループ |
 
+## 2本目以降
+
+題材ごとに `giza/` のようなフォルダを作り、`timeline.mjs`（時間表と手順）、`stage.js`（映像）、`music.mjs`・`audio.mjs`（音）を置く。声の台本は `voice.json` の `en_<題材>`。
+
+```bash
+node check.mjs giza
+node render.mjs --ep giza                  # → out/giza.mp4（声なし）と out/giza_en_giza.mp4
+node render.mjs --ep giza --still 3.9,14.2
+```
+
+ギザの構成と狙いは `../channel/DOPAMINE.md`。
+
 ## 使い方
 
 ```bash
@@ -68,8 +80,9 @@ ffmpeg -i out/sagrada_en_gemini.mp4 -c:v libx264 -preset fast -crf 21 -maxrate 1
 | 置き場所 | 出典 | 撮影者 | ライセンス |
 |---|---|---|---|
 | `photo/sagrada.jpg` | [Fachada de la Sagrada Familia - 2026 - a.jpg](https://commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg) | ProtoplasmaKid | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `photo/giza.jpg`（3840px 版） | [Giza and Pyramid of Khafra.jpg](https://commons.wikimedia.org/wiki/File:Giza_and_Pyramid_of_Khafra.jpg) | Radosław Botev（Fundacja Nomos） | [CC BY 3.0 PL](https://creativecommons.org/licenses/by/3.0/pl/) |
 
-どの版でも、投稿の概要欄に必ず書く:
+どの版でも、投稿の概要欄に必ず書く（ギザの文は `../channel/SETUP.md`）:
 
 > Photo: "Fachada de la Sagrada Familia - 2026 - a" by ProtoplasmaKid, CC BY 4.0, via Wikimedia Commons (cropped, color-adjusted, animated)
 

@@ -62,6 +62,40 @@ Under 9 seconds = genius. Over 11 = we need to talk. What was your time? ⏱️
 
 タグ欄に答え（Sagrada Familia、Barcelona）は入れない。
 
+## 2本目（ギザ）
+
+ファイル: `giza_post.mp4`（19.7秒。全サービス共通）
+
+### タイトル（答えも、街のことも書かない）
+
+```
+You know this place. But do you REALLY? 🧩
+```
+
+### 説明欄
+
+```
+Wait for the last tile. 👀 Did you know THIS?
+
+#guesstheplace #satisfying #puzzle
+
+.
+.
+.
+Photo credit (spoiler!)
+"Giza and Pyramid of Khafra" by Radosław Botev (Fundacja Nomos), CC BY 3.0 PL, via Wikimedia Commons (cropped, color-adjusted, animated)
+https://commons.wikimedia.org/wiki/File:Giza_and_Pyramid_of_Khafra.jpg
+https://creativecommons.org/licenses/by/3.0/pl/
+```
+
+### 固定コメント
+
+```
+Be honest: desert or city — what did you picture? 🏜️🏙️
+```
+
+ほかのサービスでは、1本目の本文の問いかけを「Wait for the last tile. 👀 Did you know THIS?」に、写真クレジットを上のものに替えて使う。タグ欄に答え（Pyramids、Giza、Cairo）は入れない。
+
 ## TikTok・Instagram・Facebook・Threads
 
 投稿先は YouTube とこの4つ。X には出さない。
@@ -146,11 +180,10 @@ Photo (spoiler): "Fachada de la Sagrada Familia - 2026 - a" by ProtoplasmaKid, C
 
 ## 次の題材の候補
 
-2本目の設計は [DOPAMINE.md](DOPAMINE.md) にある。
+2本目はギザで制作済み。設計は [DOPAMINE.md](DOPAMINE.md) にある。
 
 | 場所 | 選ぶ理由 | 難しさ |
 |---|---|---|
-| ギザのピラミッド | 誰でも知っている。砂と空だけなので終盤まで分からない | 中 |
 | 富士山 | 色数が少なく、形が出た瞬間に分かる | 中 |
 | マチュピチュ | 緑と石が混ざり、断片では見当がつかない | 高 |
 | タージ・マハル | 左右対称で、揃う瞬間が気持ちいい | 低 |
