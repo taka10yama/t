@@ -1,11 +1,11 @@
-# One Tile Left — チャンネル開設キット
+# Nearly Full — チャンネル開設キット
 
 ## 基本情報
 
 | 項目 | 内容 |
 |---|---|
-| 名前 | `One Tile Left` |
-| ハンドル | `@OneTileLeft`（2026-12-25 時点で空き。埋まっていたら `@OneTileLeftGame`） |
+| 名前 | `Nearly Full` |
+| ハンドル | [`@NearlyFull`](https://www.youtube.com/@NearlyFull)（作成済み。最初の案 One Tile Left は別の人のチャンネルが使っている） |
 | アイコン | `icon.png` |
 | バナー | `banner.png` |
 | 動画の言語 | 英語 |
@@ -134,7 +134,7 @@ Who said New York? Be honest. 🗽
 
 投稿先は YouTube とこの4つ。X には出さない。
 
-名前・アイコンは YouTube と同じにする。ハンドルは TikTok `@onetileleft`、Instagram `@onetileleft`（空きは登録画面で確認。埋まっていたら3つとも `onetileleftgame` に揃える）。動画は同じ `sagrada_post.mp4` を使い、他サービスのロゴが入った動画は載せない（書き出した元の動画を上げる）。
+名前・アイコンは YouTube と同じにする。ハンドルは TikTok `@nearlyfull`、Instagram `@nearlyfull`（空きは登録画面で確認。埋まっていたら3つとも `nearlyfullgame` に揃える）。動画は同じ `sagrada_post.mp4` を使い、他サービスのロゴが入った動画は載せない（書き出した元の動画を上げる）。
 
 ### 自己紹介（TikTok / Instagram 共通）
 
@@ -171,7 +171,7 @@ Photo (spoiler): "Fachada de la Sagrada Familia - 2026 - a" by ProtoplasmaKid, C
 
 ### Facebook ページの本文
 
-個人のプロフィールではなく、`One Tile Left` という名前の**ページ**を作って載せる。
+個人のプロフィールではなく、`Nearly Full` という名前の**ページ**を作って載せる。
 
 ```
 5,184 tiles, one famous place. How fast can you name it?
