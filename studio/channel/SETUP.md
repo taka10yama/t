@@ -130,6 +130,41 @@ Who said New York? Be honest. 🗽
 
 ほかのサービスでは、本文の問いかけと写真クレジットを上のものに替えて使う。タグ欄に答え（Statue of Liberty、Paris、Eiffel Tower）は入れない。
 
+## 4本目（モアイ）
+
+ファイル: `moai_post.mp4`（19.7秒。全サービス共通）
+
+### タイトル（答えも、体と目のことも書かない）
+
+```
+This guy has been hiding something 🧩
+```
+
+### 説明欄
+
+```
+You know the head. Wait for the last tile. 👀
+
+#guesstheplace #satisfying #puzzle
+
+.
+.
+.
+Photo credit (spoiler!)
+"Tahai - Ahu Ko Te Riku - Velikonoční ostrov" by Pavel Špindler, CC BY 3.0, via Wikimedia Commons (cropped, color-adjusted, animated)
+https://commons.wikimedia.org/wiki/File:Tahai_-_Ahu_Ko_Te_Riku_-_Velikono%C4%8Dn%C3%AD_ostrov_-_panoramio.jpg
+https://creativecommons.org/licenses/by/3.0/
+The moai is Ko Te Riku at Tahai, Rapa Nui. Its eyes are a modern restoration.
+```
+
+### 固定コメント
+
+```
+Did you know they had bodies? Yes or no 🗿
+```
+
+ほかのサービスでは、本文の問いかけと写真クレジットを上のものに替えて使う。タグ欄に答え（Easter Island、Moai、Rapa Nui）は入れない。
+
 ## TikTok・Instagram・Facebook・Threads
 
 投稿先は YouTube とこの4つ。X には出さない。
@@ -215,7 +250,7 @@ Photo (spoiler): "Fachada de la Sagrada Familia - 2026 - a" by ProtoplasmaKid, C
 
 ## 次の題材の候補
 
-2本目（ギザ）と3本目（自由の女神）は制作済み。設計は [DOPAMINE.md](DOPAMINE.md) にある。
+2本目（ギザ）と3本目（自由の女神）、4本目（モアイ）は制作済み。設計は [DOPAMINE.md](DOPAMINE.md) にある。
 
 | 場所 | 選ぶ理由 | 難しさ |
 |---|---|---|
