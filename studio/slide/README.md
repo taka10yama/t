@@ -73,6 +73,8 @@ ffmpeg -i out/sagrada_en_gemini.mp4 -c:v libx264 -preset fast -crf 21 -maxrate 1
   -pix_fmt yuv420p -g 60 -c:a copy -movflags +faststart out/sagrada_post.mp4
 ```
 
+音の真のピークが 0 dB を超える回（4本目）は、`-c:a copy` の代わりに `-af "aresample=192000,alimiter=limit=0.84:attack=2:release=40:level=0,aresample=48000" -c:a aac -b:a 256k` を使う。
+
 ## 写真
 
 写真はリポジトリに入れない。次の場所に置く（縦2:3、幅1,900px以上）。
