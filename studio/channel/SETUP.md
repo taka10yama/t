@@ -6,8 +6,8 @@
 |---|---|
 | 名前 | `Nearly Full` |
 | ハンドル | [`@NearlyFull`](https://www.youtube.com/@NearlyFull)（作成済み。最初の案 One Tile Left は別の人のチャンネルが使っている） |
-| アイコン | `icon.png` |
-| バナー | `banner.png` |
+| アイコン | 公開中のものは別の案（ピンク地に黄色の輪）。`icon.png` は使っていない |
+| バナー | 公開中のものは別の案。`banner.png` は使っていない |
 | 動画の言語 | 英語 |
 | 視聴者 | 「いいえ、子ども向けではありません」 |
 
@@ -29,6 +29,8 @@ guess the place, sliding puzzle, satisfying, geography quiz, landmarks, puzzle s
 ```
 
 ## 1本目
+
+公開済み: https://youtube.com/shorts/hd-TgFRwt80
 
 ファイル: `sagrada_post.mp4`（全サービス共通。作り方は `studio/slide/README.md`）
 
