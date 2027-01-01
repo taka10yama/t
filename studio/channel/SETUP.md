@@ -66,6 +66,8 @@ Under 9 seconds = genius. Over 11 = we need to talk. What was your time? ⏱️
 
 ## 2本目（ギザ）
 
+公開済み: https://youtube.com/shorts/-of1oWPLi0A
+
 ファイル: `giza_post.mp4`（19.7秒。全サービス共通）
 
 ### タイトル（答えも、街のことも書かない）
