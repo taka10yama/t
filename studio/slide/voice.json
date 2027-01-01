@@ -60,15 +60,15 @@
     { "step": 143, "max": 1.7, "act": "in a cheeky, triumphant voice with a knowing grin", "text": "It's in Paris! Told you." }
   ],
   "en_moai": [
-    { "step": 1, "max": 2.2, "act": "in a low, conspiratorial voice with a smirk, like sharing gossip", "text": "This guy has been hiding something." },
-    { "step": 22, "max": 1.3, "act": "as a hyped game-show host, urgent", "text": "Say his name!" },
+    { "step": 1, "max": 1.9, "act": "in a low, smug, cocky voice with a smirk, like a dare", "text": "Bet you can't name this guy." },
+    { "step": 29, "max": 1.1, "act": "as a playful quiz host, quick and teasing, native American English", "text": "Any guesses yet?" },
     { "step": 36, "max": 1.65, "act": "mocking and gleeful, snatching it away", "text": "Ha! Not so fast!" },
     { "step": 53, "max": 1.5, "act": "in a sly, teasing half-whisper, planting doubt", "text": "Or... is it just a rock?" },
-    { "step": 80, "max": 2.2, "act": "in a slow, low, teasing drawl, stretching the word good", "text": "Take a good look." },
-    { "step": 98.5, "hold": 13, "max": 1.9, "act": "as a playful quiz host leaning in; both sentences quick and clear, rising on the question", "text": "Last chance. Who is he?" },
+    { "step": 67.5, "max": 2.2, "act": "in a slow, low, teasing drawl, stretching the word good", "text": "Take a good look." },
+    { "step": 76, "hold": 18, "max": 1.9, "act": "as a playful quiz host leaning in; both sentences quick and clear, rising on the question", "text": "Last chance. Who is he?" },
     { "step": 101, "max": 1.3, "act": "in an intense, breathy whisper full of suspense", "text": "Nearly... full." },
-    { "step": 121, "max": 1.5, "act": "in genuine shock, voice rising in disbelief, almost shouting", "text": "It has a BODY?!" },
+    { "step": 119, "max": 1.6, "act": "as a hyped game-show host, triumphant, almost shouting", "text": "EASTER ISLAND!" },
     { "step": 135.5, "max": 1.6, "act": "in a spooked, wide-eyed whisper that turns into a nervous laugh", "text": "And it's looking at YOU." },
-    { "step": 150, "max": 2.1, "act": "in a smug, knowing voice, sharing the secret at last", "text": "Easter Island's best-kept secret." }
+    { "step": 150, "max": 1.9, "act": "chuckling, amused and smug, like telling a friend a fun fact", "text": "And yes... he has a body." }
   ]
 }

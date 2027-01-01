@@ -138,18 +138,18 @@ Who said New York? Be honest. 🗽
 
 ## 4本目（モアイ）
 
-ファイル: `moai_post.mp4`（23.4秒。全サービス共通）
+ファイル: `moai_post.mp4`（23.0秒。全サービス共通）
 
-### タイトル（答えも、体と目のことも書かない）
+### タイトル（答えは書かない）
 
 ```
-This guy has been hiding something 🧩
+Bet you can't name this guy 🧩
 ```
 
 ### 説明欄
 
 ```
-You know the head. Wait for the last tile. 👀
+When did you get it? Be honest. 👀
 
 #guesstheplace #satisfying #puzzle
 

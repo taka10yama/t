@@ -34,14 +34,16 @@ export function score() {
   for (const s of [116, 120, 124, 128, 132, 136, 140, 144, 148, 152]) put('high', 'bell', s, 6, 74 + ((s - 116) % 8 ? -5 : 0), s === 116 ? 118 : 84); for (let i = 0; i < 24; i++) put('high', 'harp', 117 + i * .5, 4, [62, 66, 69, 74][i % 4] + 12 * Math.floor(i / 8), 80, 30 + i * 3);
   // 追い込みの突き上げと連打
   for (let s = 84, i = 0; s < 99; s += s < 92 ? 1 : .5, i++) { D(s, 38, 44 + (s - 84) * 5); put('high', 'trem', s, 1, 69 + Math.floor((s - 84) * .8), 60 + (s - 84) * 4); }
-  for (const [s, v] of [[71, 0], [75, 0], [79, 0]]) { chord('low', 'brass', s, 1.6, at(s)[3].map(k => k - 12), 118); put('drums', 'taiko', s, 2, 36, 124); }
+  for (const [s, v] of [[71, 0]]) { chord('low', 'brass', s, 1.6, at(s)[3].map(k => k - 12), 118); put('drums', 'taiko', s, 2, 36, 124); }
   // 区切りのシンバルと一撃
   for (const s of [16, 32, 36, 66, 84, 116, 132, 148]) { D(s, 49, s === 116 || s === 66 ? 124 : 100); if (s >= 66) D(s, 57, 104); } for (const s of [16, 66, 116]) { for (const k of [26, 38, 45]) put('low', 'brass', s, 4, k + 12, 122); put('drums', 'taiko', s, 4, 31, 127); put('low', 'timp', s, 4, 38, 124); }
   // 息を止める: 高い弦だけ
   chord('high', 'trem', 99.5, 7.3, [81, 88], 46); chord('high', 'trem', 111, 4.8, [79, 85], 54); for (const s of [102, 104, 112, 114]) { put('low', 'timp', s, 1, 38, 66); put('low', 'timp', s + 1.1, 1, 38, 46); }
-  // 考える間: 木琴の同じ音型と高い弦。1小節ごとに音を足して、だれさせない
-  const hold = (stem, inst, h, len, key, vel, pan = 64) => st[stem].push({ inst, step: T.HOLD + .5 + h, len, key, vel: Math.round(vel), pan });
-  for (let h = 0; h < 30; h++) { hold('high', 'marimba', h, 1, [62, 69, 65, 69, 74, 69, 65, 69][h % 8] + (h >= 16 ? 12 : 0), 70 + h, 50); if (h >= 8 && h % 2 === 0) hold('high', 'pizz', h, .5, [50, 57, 53, 57][h / 2 % 4], 74 + h, 84); if (h >= 16 && h % 4 !== 1) hold('high', 'spic', h, .5, [62, 65, 69, 65][h % 4], 50 + h, 40); if (h % 8 === 0) { hold('low', 'bass', h, 3, [38, 34, 31, 33][h / 8], 96); hold('low', 'voice', h, 7.6, [62, 62, 62, 61][h / 8], 70); hold('high', 'trem', h, 7.6, [69, 70, 74, 76][h / 8], 50 + h); hold('drums', 'taiko', h, 2, 43, 92); } if (h >= 16 && h % 4 === 0) hold('drums', 'taiko', h, 1, 50, 70 + h); if (h >= 24) hold('drums', 'taiko', h, 1, 55, 60 + (h - 24) * 8); }
+  // 考える間: 1拍に1手の太鼓と木琴。1小節ごとに音を足して、だれさせない
+  const hold = (stem, inst, h, len, key, vel, pan = 64) => st[stem].push({ inst, step: T.HOLD + h, len, key, vel: Math.round(Math.min(127, vel)), pan }), root = h => [34, 31, 36, 33][h >> 3], tri = h => [[62, 65, 70], [62, 67, 70], [64, 67, 72], [61, 64, 69]][h >> 3];
+  for (let h = 0; h < T.THINK; h++) { const c = tri(h); hold('high', 'marimba', h, 1, c[[0, 1, 2, 1][h % 4]] + 12, 88 + h, 50); hold('high', 'spic', h, .55, c[[0, 2, 1, 2][h % 4]], 62 + h * 1.6, 40); hold('drums', 'kit', h, .5, h % 4 === 2 ? 46 : 42, h % 4 === 2 ? 70 : 46);
+    if (h % 4 === 0) { hold('drums', 'kit', h, .5, 36, 116); hold('drums', 'taiko', h, 1, 43, 104); hold('low', 'bass', h, 3, root(h), 104); hold('low', 'cello', h, 3, root(h) + 12, 96); } if (h % 8 === 4) hold('drums', 'kit', h, .5, 39, 92); if (h % 8 === 0) { for (const k of c) hold('low', 'voice', h, Math.min(7.6, T.THINK - h), k, 78 + h); hold('high', 'trem', h, Math.min(7.6, T.THINK - h), c[2] + 12, 60 + h); }
+    if (h >= 12 && h % 4 === 3) hold('drums', 'taiko', h, 1, 50, 84 + h); if (h >= 20) hold('drums', 'log', h, .5, 70 + h % 3 * 3, 80 + h); }
   return st;
 }
 function midi(ev) {

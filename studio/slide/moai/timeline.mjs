@@ -1,11 +1,12 @@
 // 4本目「モアイ」。先を読ませる → 当てさせる → 当たった直後に予想を超える（studio/channel/DOPAMINE.md）
 // 128BPM の16分音符（ステップ）で書いた時間表。映像と音の両方がここだけを見る。
-export const FPS = 30, W = 1080, H = 1920, STEP = 60 / 128 / 4, HOLD = 98.5, THINK = 32, STEPS = 168 + THINK, END = STEPS * STEP;
+export const FPS = 30, W = 1080, H = 1920, STEP = 60 / 128 / 4, HOLD = 76, THINK = 28, STEPS = 168 + THINK, END = STEPS * STEP;
 export const NX = 54, NY = 96, N = NX * NY, BX = 9, BY = 12;
 export const SINGLES = [2, 5, 7, 9, 11, 12, 13, 14], DROP = 16;
-export const FAKE1 = 32, BURST = 36, FAKE2 = 59, SLAM = 66, CLOSE = 99, MISS = 107, LAST = 116, GLOW = 117, RISE = 116.6, TOP = 120, FLIP = 121, EYES = 135, SINK = 142, HEAL = 149, OUT = 158;
-export const HOLE = [22, 34];                                         // 最後の1枚 = 鼻
-// 顔がそろった所（HOLD）に「考える間」（THINK ステップ、約3.8秒）を挟む。ほかの時刻は間を除いた通し番号で書く
+export const FAKE1 = 32, BURST = 36, FAKE2 = 59, SLAM = 66, CLOSE = 99, MISS = 107, LAST = 116, GLOW = 117, RISE = 116.6, TOP = 126, EYES = 135, SINK = 142, HEAL = 149, OUT = 158;
+export const HOLE = [32, 28];                                         // 最後の1枚 = 瞳
+// 大きな塊が入れ替わった絵を、1拍に1手ずつ直していく「考える間」（HOLD から THINK ステップ、約3.3秒）を挟む。
+// MOVES の時刻は実際のステップ、ほかの時刻は間を除いた通し番号で書く
 export const real = s => s >= HOLD ? s + THINK : s, story = r => r < HOLD ? r : Math.max(HOLD, r - THINK);
 export const rnd = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 export const mod = (a, n) => ((a % n) + n) % n;
@@ -21,16 +22,19 @@ const warp = (n, amp, q) => lines(n, l => Math.round(amp * Math.sin(l * (.05 + .
 // 行って戻る手の戻り側。逆再生に見えないよう、同じ向きに流れ続けて端から戻ってくる（盤はつながっている）
 const rest = (off, len, plus = 0) => off.map(o => { const w = mod(plus - o, len); return o > 0 ? w : w - len; });
 const burst = noise(NY, NX, 73), dive = noise(NX, NY, 74), drift = lines(NY, l => Math.round(5 * Math.sin(l * .21)) || 1), slam = bands(NY, BY, NX, 75), blk = bands(NX, BX, NY, 76);
+// 塊を1手ずつ直す: b = [帯の番号, ずらす塊の数]...
+const fix = (kind, ...b) => { const [n, size, u] = kind === 'c' ? [NX, BX, BY] : [NY, BY, BX], o = new Map(b); return lines(n, l => u * (o.get(Math.floor(l / size)) ?? 0)); };
 const ring = k => lines(NX / 2, l => (l % 2 ? 1 : -1) * k);
 // phase: noise=1列ずつばらばら block=大ブロック warp=ゆがみが収まる
 export const MOVES = [
   [19, 'c', 'noise', noise(NX, NY, 81)], [22, 'r', 'noise', noise(NY, NX, 82)], [25, 'c', 'noise', noise(NX, NY, 83)], [28, 'r', 'noise', noise(NY, NX, 84)], [30, 'c', 'warp', warp(NX, 7, 15)], [FAKE1, 'r', 'warp', warp(NY, 5, 16)],
   // ── 偽の完成1。すぐ崩す
   [BURST + 1, 'r', 'noise', burst], [41, 'ring', 'noise', ring(13)], [44, 'ring', 'noise', ring(13)], [47, 'ring', 'noise', ring(-26)],
-  [50, 'c', 'noise', dive], [53, 'c', 'noise', rest(dive, NY)], [56, 'r', 'noise', drift], [FAKE2, 'r', 'noise', lines(NY, l => { const w = mod(27 - burst[l] - drift[l], NX); return l % 2 ? w : w - NX; })],
-  // ── 偽の完成2: 左右が半分ずれて、顔が真っ二つに割れた絵。無音のあと叩き割る
-  [SLAM, 'r', 'block', slam], [71, 'c', 'block', blk], [75, 'c', 'block', rest(blk, NY)], [79, 'r', 'block', rest(slam, NX, 27)],
-  ...[84, 86, 88, 90, 92, 94, 96, 98].map((s, i) => [s, i % 2 ? 'r' : 'c', 'warp', warp(i % 2 ? NY : NX, [6, 5, 4, 3.5, 2.5, 2, 1.2, .6][i], 20 + i)]),
+  [50, 'c', 'noise', dive], [53, 'c', 'noise', rest(dive, NY)], [56, 'r', 'noise', drift], [FAKE2, 'r', 'noise', lines(NY, l => { const w = mod(-burst[l] - drift[l], NX); return l % 2 ? w : w - NX; })],
+  // ── 大きな塊がばらばらの絵。無音のあと叩き、そこから1拍に1手。足元から直り、目の段が最後に入る
+  [SLAM, 'r', 'block', slam], [71, 'c', 'block', blk],
+  ...[['c', [0, 3], [4, -2]], ['r', [7, 2], [6, -2]], ['c', [1, -3], [5, 2]], ['r', [5, -2], [4, 3]], ['c', [2, 2], [3, -3]], ['r', [0, 2], [1, -2]], ['r', [3, 2]], ['r', [2, -2]]].map(([k, ...b], i) => [HOLD + i * 4, k, 'block', fix(k, ...b)]),
+  ...[84, 86, 88, 90, 92, 94, 96, 98].map((s, i) => [s + THINK, i % 2 ? 'r' : 'c', 'warp', warp(i % 2 ? NY : NX, [6, 5, 4, 3.5, 2.5, 2, 1.2, .6][i], 20 + i)]),
 ].map(([step, kind, phase, off]) => ({ step, kind, phase, off: off.map(Math.round) }));
 export const durOf = i => MOVES[i].step === SLAM ? 5.5 : MOVES[i].step === BURST + 1 ? 2.2 : MOVES[i].phase === 'block' ? 3.2 : Math.min(3, (MOVES[i].step - (i ? MOVES[i - 1].step : DROP)) * .94);
 
