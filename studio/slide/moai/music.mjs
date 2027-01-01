@@ -3,7 +3,7 @@ import fs from 'node:fs'; import { spawnSync } from 'node:child_process'; import
 const FONT = process.env.SOUNDFONT ?? '/usr/share/sounds/sf3/MuseScore_General_Full.sf3', PPQ = 480, TPS = PPQ / 4;
 const G = { spic: 48, trem: 44, pizz: 45, brass: 61, bone: 57, horn: 60, choir: 52, timp: 47, bell: 14, harp: 46, piano: 0, glock: 9, taiko: 116, cello: 42, bass: 43, flute: 75, marimba: 12, log: 115, voice: 53 };
 export function score() {
-  const st = { drums: [], low: [], high: [] }, put = (stem, inst, step, len, key, vel, pan = 64) => st[stem].push({ inst, step, len, key, vel: Math.max(1, Math.min(127, Math.round(vel))), pan });
+  const st = { drums: [], low: [], high: [] }, put = (stem, inst, step, len, key, vel, pan = 64) => st[stem].push({ inst, step: T.real(step), len, key, vel: Math.max(1, Math.min(127, Math.round(vel))), pan });
   const D = (s, k, v) => put('drums', 'kit', s, .5, k, v), chord = (stem, inst, s, l, ks, v, pan) => ks.forEach(k => put(stem, inst, s, l, k, v, pan));
   // 和音: [開始, 終わり, 低音, 構成音]
   const H = [[0, 16, 38, [62, 65, 69]], [16, 24, 38, [62, 65, 69]], [24, 28, 34, [62, 65, 70]], [28, 32, 36, [64, 67, 72]], [32, 36, 41, [65, 69, 72]], [36, 42, 31, [62, 67, 70]], [42, 48, 36, [64, 67, 72]], [48, 60, 34, [62, 65, 70]], [66, 72, 38, [62, 65, 69]], [72, 78, 34, [62, 65, 70]], [78, 84, 31, [62, 67, 70]], [84, 88, 38, [62, 65, 69]], [88, 92, 34, [62, 65, 70]], [92, 96, 36, [64, 67, 72]], [96, 99, 33, [61, 64, 69]],
@@ -39,6 +39,9 @@ export function score() {
   for (const s of [16, 32, 36, 66, 84, 116, 132, 148]) { D(s, 49, s === 116 || s === 66 ? 124 : 100); if (s >= 66) D(s, 57, 104); } for (const s of [16, 66, 116]) { for (const k of [26, 38, 45]) put('low', 'brass', s, 4, k + 12, 122); put('drums', 'taiko', s, 4, 31, 127); put('low', 'timp', s, 4, 38, 124); }
   // 息を止める: 高い弦だけ
   chord('high', 'trem', 99.5, 7.3, [81, 88], 46); chord('high', 'trem', 111, 4.8, [79, 85], 54); for (const s of [102, 104, 112, 114]) { put('low', 'timp', s, 1, 38, 66); put('low', 'timp', s + 1.1, 1, 38, 46); }
+  // 考える間: 木琴の同じ音型と高い弦。1小節ごとに音を足して、だれさせない
+  const hold = (stem, inst, h, len, key, vel, pan = 64) => st[stem].push({ inst, step: T.HOLD + .5 + h, len, key, vel: Math.round(vel), pan });
+  for (let h = 0; h < 30; h++) { hold('high', 'marimba', h, 1, [62, 69, 65, 69, 74, 69, 65, 69][h % 8] + (h >= 16 ? 12 : 0), 70 + h, 50); if (h >= 8 && h % 2 === 0) hold('high', 'pizz', h, .5, [50, 57, 53, 57][h / 2 % 4], 74 + h, 84); if (h >= 16 && h % 4 !== 1) hold('high', 'spic', h, .5, [62, 65, 69, 65][h % 4], 50 + h, 40); if (h % 8 === 0) { hold('low', 'bass', h, 3, [38, 34, 31, 33][h / 8], 96); hold('low', 'voice', h, 7.6, [62, 62, 62, 61][h / 8], 70); hold('high', 'trem', h, 7.6, [69, 70, 74, 76][h / 8], 50 + h); hold('drums', 'taiko', h, 2, 43, 92); } if (h >= 16 && h % 4 === 0) hold('drums', 'taiko', h, 1, 50, 70 + h); if (h >= 24) hold('drums', 'taiko', h, 1, 55, 60 + (h - 24) * 8); }
   return st;
 }
 function midi(ev) {

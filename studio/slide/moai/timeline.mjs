@@ -1,10 +1,12 @@
 // 4本目「モアイ」。先を読ませる → 当てさせる → 当たった直後に予想を超える（studio/channel/DOPAMINE.md）
 // 128BPM の16分音符（ステップ）で書いた時間表。映像と音の両方がここだけを見る。
-export const FPS = 30, W = 1080, H = 1920, STEP = 60 / 128 / 4, STEPS = 168, END = STEPS * STEP;
+export const FPS = 30, W = 1080, H = 1920, STEP = 60 / 128 / 4, HOLD = 98.5, THINK = 32, STEPS = 168 + THINK, END = STEPS * STEP;
 export const NX = 54, NY = 96, N = NX * NY, BX = 9, BY = 12;
 export const SINGLES = [2, 5, 7, 9, 11, 12, 13, 14], DROP = 16;
 export const FAKE1 = 32, BURST = 36, FAKE2 = 59, SLAM = 66, CLOSE = 99, MISS = 107, LAST = 116, GLOW = 117, RISE = 116.6, TOP = 120, FLIP = 121, EYES = 135, SINK = 142, HEAL = 149, OUT = 158;
 export const HOLE = [22, 34];                                         // 最後の1枚 = 鼻
+// 顔がそろった所（HOLD）に「考える間」（THINK ステップ、約3.8秒）を挟む。ほかの時刻は間を除いた通し番号で書く
+export const real = s => s >= HOLD ? s + THINK : s, story = r => r < HOLD ? r : Math.max(HOLD, r - THINK);
 export const rnd = i => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 export const mod = (a, n) => ((a % n) + n) % n;
 const HOLE_ID = HOLE[1] * NX + HOLE[0];
