@@ -102,6 +102,8 @@ Be honest: desert or city — what did you picture? 🏜️🏙️
 
 ## 3本目（自由の女神）
 
+公開済み: https://youtube.com/shorts/kIRCpYt_-yY
+
 ファイル: `liberty_post.mp4`（19.7秒。全サービス共通）
 
 ### タイトル（答えも、パリのことも書かない）
