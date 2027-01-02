@@ -173,6 +173,40 @@ Did you know they had bodies? Yes or no 🗿
 
 ほかのサービスでは、本文の問いかけと写真クレジットを上のものに替えて使う。タグ欄に答え（Easter Island、Moai、Rapa Nui）は入れない。
 
+## 5本目（ピサの斜塔）
+
+ファイル: `pisa_post.mp4`（24.0秒。全サービス共通）
+
+### タイトル（答えも、傾きのことも書かない）
+
+```
+Something about this one is... off 🧩
+```
+
+### 説明欄
+
+```
+I tried to fix it. Did you get it before the last tile? 👀
+
+#guesstheplace #satisfying #puzzle
+
+.
+.
+.
+Photo credit (spoiler!)
+"Leaning Tower of Pisa" by Nan Palmero, CC BY 2.0, via Wikimedia Commons (cropped, color-adjusted, animated)
+https://commons.wikimedia.org/wiki/File:Leaning_Tower_of_Pisa_(51352272775).jpg
+https://creativecommons.org/licenses/by/2.0/
+```
+
+### コメント
+
+```
+Should I have left it straight? Yes or no 😅
+```
+
+ほかのサービスでは、本文の問いかけと写真クレジットを上のものに替えて使う。タグ欄に答え（Pisa、Leaning Tower、Italy）は入れない。
+
 ## TikTok・Instagram・Facebook・Threads
 
 投稿先は YouTube とこの4つ。X には出さない。
