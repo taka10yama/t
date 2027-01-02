@@ -1,0 +1,9 @@
+{
+  "name": "channel",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/archivo-black": "5.3.1",
+    "three": "0.188.0"
+  }
+}

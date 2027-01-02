@@ -1,0 +1,87 @@
+{
+  "ja": [
+    { "step": 1, "max": 1.75, "style": 13, "speed": 1.12, "text": "これ分かったら、天才。" },
+    { "step": 21, "max": 2.95, "style": 81, "speed": 1.12, "text": "5184ピース。当てたら、化け物。" },
+    { "step": 47, "max": 1.5, "style": 82, "speed": 1.1, "text": "まだ分かんないの？" },
+    { "step": 69, "max": 1.5, "style": 82, "speed": 1.1, "text": "じゃあ、ヒントね。" },
+    { "step": 85, "max": 1.5, "style": 81, "speed": 1.15, "text": "さすがに、見えたよね？" },
+    { "step": 100, "max": 0.8, "style": 13, "speed": 1.0, "text": "正解は。" },
+    { "step": 113, "max": 1.7, "style": 81, "speed": 1.0, "text": "サグラダ・ファミリア！" },
+    { "step": 134, "max": 1.9, "style": 13, "speed": 1.12, "text": "何秒で分かった？コメントで。" }
+  ],
+  "en": [
+    { "step": 1, "max": 1.75, "speed": 1.1, "text": "Guess this, and you're a genius." },
+    { "step": 21, "max": 2.95, "speed": 1.1, "text": "Five thousand pieces. Nobody gets it this early." },
+    { "step": 47, "max": 1.5, "speed": 1.08, "text": "Wait... still nothing?" },
+    { "step": 69, "max": 1.5, "speed": 1.05, "text": "Fine. Here's a hint." },
+    { "step": 85, "max": 1.5, "speed": 1.1, "text": "Come on, you see it now!" },
+    { "step": 100, "max": 0.8, "speed": 1.05, "text": "And it's..." },
+    { "step": 113, "max": 1.7, "speed": 0.95, "text": "Sagrada Familia!" },
+    { "step": 134, "max": 1.9, "speed": 1.1, "text": "How many seconds did you need?" }
+  ],
+  "ja_gemini": [
+    { "step": 1, "max": 2.0, "act": "in a low, smug, cocky voice with a smirk, like a dare", "text": "これ分かったら、天才。" },
+    { "step": 21, "max": 2.85, "act": "fast, in a hyped game-show host voice, then teasing and menacing on the last sentence", "text": "ごせんピース！当てたら、化け物！" },
+    { "step": 47, "max": 2.05, "act": "with a quick scoff, in mocking disbelief", "text": "え、まだ分かんないの？" },
+    { "step": 69, "max": 1.85, "act": "with playful, smug condescension", "text": "じゃあ、ヒントね。" },
+    { "step": 85, "max": 1.65, "act": "excited, impatient and teasing, almost shouting", "text": "さすがに、もう見えたよね？" },
+    { "step": 100, "max": 0.9, "act": "in an intense, breathy whisper full of suspense", "text": "正解は…" },
+    { "step": 113, "max": 2.2, "act": "as a triumphant, euphoric stadium announcer, shouting", "text": "サグラダ・ファミリア！" },
+    { "step": 134, "max": 2.1, "act": "quickly, in a cheeky, challenging voice with a knowing grin", "text": "何秒で分かった？コメントで！" }
+  ],
+  "en_gemini": [
+    { "step": 1, "max": 2.0, "act": "in a low, smug, cocky voice with a smirk, like a dare", "text": "Guess this, and you're a genius." },
+    { "step": 21, "max": 2.85, "act": "fast, in a hyped game-show host voice, then teasing and menacing on the last sentence", "text": "Five thousand pieces. Nobody gets it this early." },
+    { "step": 47, "max": 2.05, "act": "with a quick scoff, in mocking disbelief", "text": "Wait... still nothing?" },
+    { "step": 69, "max": 1.85, "act": "dismissively, playfully condescending, like doing a favour", "text": "Fine. Here's a hint." },
+    { "step": 85, "max": 1.65, "act": "excited, impatient and teasing, almost shouting", "text": "Come on, you see it now!" },
+    { "step": 100, "max": 0.9, "act": "in an intense, breathy whisper full of suspense", "text": "And it's..." },
+    { "step": 113, "max": 2.2, "act": "as a triumphant, euphoric stadium announcer, shouting", "text": "Sagrada Família!" },
+    { "step": 134, "max": 2.1, "act": "quickly, in a cheeky, challenging voice with a knowing grin", "text": "How many seconds did you need?" }
+  ],
+  "en_giza": [
+    { "step": 1, "max": 2.3, "act": "in a low, smug, cocky voice with a smirk, like a dare", "text": "You know this place. You just don't know it yet." },
+    { "step": 22, "max": 1.3, "act": "as a hyped game-show host, urgent", "text": "Lock in your answer!" },
+    { "step": 36, "max": 1.65, "act": "mocking and gleeful, snatching it away", "text": "Too easy? Gone!" },
+    { "step": 53, "max": 1.5, "act": "in a sly, teasing half-whisper, planting doubt", "text": "Or... is it just sand?" },
+    { "step": 80, "max": 2.1, "act": "excited, then grudgingly impressed and playful", "text": "The pyramids! Okay, you got it." },
+    { "step": 101, "max": 1.1, "act": "in an intense, breathy whisper full of suspense", "text": "One tile left..." },
+    { "step": 123, "max": 2.2, "act": "in genuine shock, voice rising in disbelief, almost shouting", "text": "Wait, there's a whole city next door?!" },
+    { "step": 143, "max": 1.7, "act": "in a cheeky, challenging voice with a knowing grin", "text": "So, did you really know it?" }
+  ],
+  "en_liberty": [
+    { "step": 1, "max": 2.3, "act": "in a low, smug, cocky voice with a smirk, like a dare", "text": "You'll get this one. And still be wrong." },
+    { "step": 22, "max": 1.3, "act": "as a hyped game-show host, urgent", "text": "Say it out loud!" },
+    { "step": 36, "max": 1.65, "act": "mocking and gleeful, snatching it away", "text": "Nope! Give it back!" },
+    { "step": 53, "max": 1.5, "act": "in a sly, teasing half-whisper, planting doubt", "text": "Or... is it just some lady?" },
+    { "step": 79, "max": 2.3, "act": "excited, then smug and leading them into a trap", "text": "The Statue of Liberty! New York, right?" },
+    { "step": 101, "max": 1.1, "act": "in an intense, breathy whisper full of suspense", "text": "One tile left..." },
+    { "step": 123, "max": 2.2, "act": "in genuine shock, voice rising in disbelief, almost shouting", "text": "Wait... is that the EIFFEL TOWER?!" },
+    { "step": 143, "max": 1.7, "act": "in a cheeky, triumphant voice with a knowing grin", "text": "It's in Paris! Told you." }
+  ],
+  "en_moai": [
+    { "step": 1, "max": 1.9, "act": "in a low, smug, cocky voice with a smirk, like a dare", "text": "Bet you can't name this guy." },
+    { "step": 29, "max": 1.1, "act": "as a playful quiz host, quick and teasing, native American English", "text": "Any guesses yet?" },
+    { "step": 36, "max": 1.65, "act": "mocking and gleeful, snatching it away", "text": "Ha! Not so fast!" },
+    { "step": 53, "max": 1.5, "act": "in a sly, teasing half-whisper, planting doubt", "text": "Or... is it just a rock?" },
+    { "step": 67.5, "max": 2.2, "act": "in a slow, low, teasing drawl, stretching the word good", "text": "Take a good look." },
+    { "step": 76, "hold": 18, "max": 1.9, "act": "as a playful quiz host leaning in; both sentences quick and clear, rising on the question", "text": "Last chance. Who is he?" },
+    { "step": 101, "max": 1.3, "act": "in an intense, breathy whisper full of suspense", "text": "Nearly... full." },
+    { "step": 119, "max": 1.6, "act": "as a hyped game-show host, triumphant, almost shouting", "text": "EASTER ISLAND!" },
+    { "step": 135.5, "max": 1.6, "act": "in a spooked, wide-eyed whisper that turns into a nervous laugh", "text": "And it's looking at YOU." },
+    { "step": 150, "max": 1.9, "act": "chuckling, amused and smug, like telling a friend a fun fact", "text": "And yes... he has a body." }
+  ],
+  "en_pisa": [
+    { "step": 1, "max": 2.3, "act": "in a low, suspicious, conspiratorial voice with a smirk, like noticing something odd", "text": "Something about this one is... off." },
+    { "step": 29, "max": 1.1, "act": "as a playful quiz host, quick and teasing, native American English", "text": "Any guesses yet?" },
+    { "step": 36, "max": 1.35, "act": "gleeful and mocking, one quick burst, snatching it away", "text": "Nope! Too slow!" },
+    { "step": 47.5, "max": 1.5, "act": "sly and teasing, pretending to help, rising like a question", "text": "Is it... the Colosseum?" },
+    { "step": 67.5, "max": 1.7, "act": "in a slow, low, teasing drawl", "text": "Look at those arches." },
+    { "step": 76, "hold": 18, "max": 1.9, "act": "as a playful quiz host leaning in; both sentences quick and clear, rising on the question", "text": "Last chance. Where is it?" },
+    { "step": 101, "max": 1.3, "act": "in an intense, breathy whisper full of suspense", "text": "Nearly... full." },
+    { "step": 117.5, "max": 1.6, "act": "as a hyped game-show host, triumphant, almost shouting, quick and clear", "text": "The Tower of PISA!" },
+    { "step": 130, "max": 1.7, "act": "first a confused beat, then horrified disbelief, comedic", "text": "Wait... it's CROOKED?!" },
+    { "step": 142, "max": 1.2, "act": "cocky and overconfident, rolling up sleeves, quick", "text": "I can fix that." },
+    { "step": 161, "max": 1.7, "act": "flat and defeated on the first word, then bright and satisfied on the second", "text": "Nope. Perfect." }
+  ]
+}
