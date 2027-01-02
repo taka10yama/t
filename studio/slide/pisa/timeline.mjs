@@ -1,9 +1,9 @@
 // 5本目「ピサの斜塔」。完璧にそろえたのに傾いている → 直す → 周りが傾く → 戻して「完璧」（studio/channel/DOPAMINE.md）
 // 128BPM の16分音符（ステップ）で書いた時間表。映像と音の両方がここだけを見る。
-export const FPS = 30, W = 1080, H = 1920, STEP = 60 / 128 / 4, HOLD = 76, THINK = 28, STEPS = 177 + THINK, END = STEPS * STEP;
+export const FPS = 30, W = 1080, H = 1920, STEP = 60 / 128 / 4, HOLD = 76, THINK = 28, STEPS = 180 + THINK, END = STEPS * STEP;
 export const NX = 54, NY = 96, N = NX * NY, BX = 9, BY = 12;
 export const SINGLES = [2, 5, 7, 9, 11, 12, 13, 14], DROP = 16;
-export const FAKE1 = 32, BURST = 36, FAKE2 = 59, SLAM = 66, CLOSE = 99, MISS = 107, LAST = 116, GLOW = 117, RISE = 116.6, TOP = 126, TEETER = 130, SINK = 140, FIX = 146.5, SNAP = 153, HEAL = 157, OUT = 167;
+export const FAKE1 = 32, BURST = 36, FAKE2 = 59, SLAM = 66, CLOSE = 99, MISS = 107, LAST = 116, GLOW = 117, RISE = 116.6, TOP = 126, TEETER = 130, SINK = 140, FIX = 146.5, SNAP = 156, HEAL = 160, OUT = 170;
 export const HOLE = [33, 16];                                         // 最後の1枚 = 塔のいちばん上の鐘
 // 大きな塊が入れ替わった絵を、1拍に1手ずつ直していく「考える間」（HOLD から THINK ステップ、約3.3秒）を挟む。
 // MOVES の時刻は実際のステップ、ほかの時刻は間を除いた通し番号で書く
@@ -51,6 +51,6 @@ export function build() {
 export const LEAN = .056, FOOT = 94;
 const sm = u => { u = Math.min(1, Math.max(0, u)); return u * u * (3 - 2 * u); };
 // 倒れかける量（0〜1）。ゆっくり傾き、震えて、跳ね戻る
-export const teeter = s => s < TEETER || s > SINK + 1 ? 0 : s < 137 ? sm((s - TEETER) / 5.5) + .05 * Math.sin(s * 7) * sm((s - 133) / 2) : Math.cos((s - 137) * 2.2) * Math.exp(-(s - 137) * .95) * (1 - sm((s - 139.5) / 1.5));
+export const teeter = s => s < TEETER || s > SINK + 1 ? 0 : s < 137 ? sm((s - TEETER) / 5.5) + .05 * Math.sin(s * 7) * sm((s - 133) / 2) : Math.abs(Math.cos((s - 137) * 1.7)) * Math.exp(-(s - 137) * .95) * (1 - sm((s - 139.5) / 1.5));
 // 直す量（1 = まっすぐ）。足元の段から順にずらしてまっすぐにし、行きすぎて反対へ倒れ、SNAP でばねのように元へ戻る
-export const straighten = (s, y) => s < FIX ? 0 : s < SNAP ? sm((s - FIX - (FOOT - y) * .022) / 1.2) + 3.8 * Math.max(0, (s - 149.8) / (SNAP - 149.8)) ** 1.7 : 4.8 * Math.cos((s - SNAP) * 2.5) * Math.exp(-(s - SNAP) * .95) * (1 - sm((s - SNAP - 2.6) / 1.2));
+export const straighten = (s, y) => s < FIX ? 0 : s < SNAP ? sm((s - FIX - (FOOT - y) * .022) / 1.2) + 4.2 * sm((s - 150.4) / 3.2) + .14 * Math.sin(s * 8) * sm((s - 153) / 1) : 5.2 * Math.cos((s - SNAP) * 2.5) * Math.exp(-(s - SNAP) * .95) * (1 - sm((s - SNAP - 2.6) / 1.2));

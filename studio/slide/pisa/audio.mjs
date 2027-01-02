@@ -29,6 +29,8 @@ function tiles() {
   body(S(138.4), 1.3, 52); for (let j = 0; j < 22; j++) clack(S(138.3) + .03 * rnd(j), note(4 + j % 7), .14, (rnd(j) - .5) * 1.5, 50); body(S(139.8), .6, 60);
   // 直す: 足元の段から順に、かちかちとずれていく
   for (let y = T.FOOT; y > 2; y -= 2) { const u = (T.FOOT - y) / 92; clack(S(T.FIX + .6 + (T.FOOT - y) * .022), note(4 + Math.floor(u * 18)), .2, (u - .5), 90); }
+  // 行きすぎて反対へ倒れる: きしみ
+  for (let j = 0; j < 18; j++) { const u = j / 18, t = S(150.6 + 5 * u); clack(t, 560 - 260 * u, .2, -.2 - .5 * u, 30); add(t, .16, -.4, x => .11 * Math.sin(TAU * (420 - 220 * u) * x + 5 * Math.sin(TAU * 31 * x)) * Math.exp(-x * 16)); }
   // ばねのように戻る
   body(S(T.SNAP), 1.5, 50); let bp = 0; add(S(T.SNAP), 1.1, 0, x => { bp += (130 + 190 * Math.exp(-x * 3) + 70 * Math.exp(-x * 2.5) * Math.cos(TAU * 7.5 * x)) / SR; return .5 * Math.exp(-x * 3.6) * (Math.sin(TAU * bp) + .4 * Math.sin(TAU * 2 * bp)) * Math.min(1, x * 300); });
   for (let j = 0; j < 46; j++) clack(S(T.SNAP) + .5 * rnd(j) ** 2, note(3 + j % 12), .13, (rnd(j + 3) - .5) * 1.7, 70);
@@ -46,8 +48,8 @@ function synth() {
   const boom = (s, g) => { add(S(s), 2.6, 0, x => g * Math.exp(-x * 1.9) * Math.sin(TAU * (34 * x + 6 * (1 - Math.exp(-x * 14))))); let l = 0; add(S(s), 1.6, 0, x => { l += .35 * Math.exp(-x * 3) * (nz() - l); return g * .8 * Math.exp(-x * 3.2) * l; }); };
   // 前半はニ短調、最後の1枚からニ長調
   for (const [a, b, k, c] of [[16, 24, 26, [50, 57]], [24, 28, 34, [53, 58]], [28, 32, 24, [52, 60]], [32, 36, 29, [53, 57, 60]], [36, 42, 31, [50, 58]], [42, 48, 24, [52, 60]], [66, 72, 26, [50, 57, 65]], [72, 78, 34, [53, 58, 65]], [78, 84, 31, [50, 58, 67]], [84, 88, 26, [50, 57, 65]], [88, 92, 34, [53, 58, 65]], [92, 96, 24, [52, 60, 67]], [96, 99, 33, [57, 61, 69]]]) { sub(a, b - a, k < 28 ? k + 12 : k, .3); saw(a, b - a, c, .05, x => a >= 84 ? 900 + 5200 * (S(a - 84) + x) / S(15) : 1500 + 700 * Math.sin(x * 9)); }
-  for (const [a, b, k, c] of [[116, 124, 38, [50, 57, 62, 66, 74]], [124, 128, 31, [50, 55, 62, 67, 71]], [128, 130, 33, [52, 57, 61, 64, 69]], [157, 167, 38, [50, 57, 62, 66, 74]]]) { sub(a, b - a, k, .32); saw(a, b - a, c, .05, () => 4200); }
-  riser(6, 16, .5); riser(28, 32, .3); riser(59, 66, .8); riser(86, 99, .7); riser(130, 137, .45); riser(147, 153, .35); riser(169, 177, .5); boom(16, .7); boom(36.5, .6); boom(66, 1); boom(116, 1); boom(126, 1); boom(138.4, .7); boom(T.SNAP, .9); boom(T.HEAL, 1);
+  for (const [a, b, k, c] of [[116, 124, 38, [50, 57, 62, 66, 74]], [124, 128, 31, [50, 55, 62, 67, 71]], [128, 130, 33, [52, 57, 61, 64, 69]], [160, 170, 38, [50, 57, 62, 66, 74]]]) { sub(a, b - a, k, .32); saw(a, b - a, c, .05, () => 4200); }
+  riser(6, 16, .5); riser(28, 32, .3); riser(59, 66, .8); riser(86, 99, .7); riser(130, 137, .45); riser(147, 156, .4); riser(172, 180, .5); boom(16, .7); boom(36.5, .6); boom(66, 1); boom(116, 1); boom(126, 1); boom(138.4, .7); boom(T.SNAP, .9); boom(T.HEAL, 1);
   add(S(59), S(1), 0, () => 0); return ch;
 }
 const load = f => { const r = spawnSync('ffmpeg', ['-v', 'error', '-i', f, '-af', 'highpass=f=95,equalizer=f=3200:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=4:attack=4:release=90:makeup=2.2', '-ac', '1', '-ar', SR, '-f', 'f32le', '-'].map(String), { maxBuffer: 1 << 28 }); return new Float32Array(r.stdout.buffer.slice(r.stdout.byteOffset, r.stdout.byteOffset + r.stdout.length)); };
@@ -56,7 +58,7 @@ export function renderAudio(file, lang) {
   base ??= { sfx: tiles(), syn: synth(), mus: renderMusic(path.dirname(file)) };
   const lines = lang ? JSON.parse(fs.readFileSync(path.join(DIR, 'voice.json')))[lang] : [], vo = new Float32Array(N), duck = new Float32Array(N).fill(1), pump = new Float32Array(N).fill(1), gate = new Float32Array(N).fill(1);
   lines.forEach((l, i) => { const f = path.join(DIR, 'voice', `${lang}_${i}.wav`); if (!fs.existsSync(f)) return console.log(`${lang}_${i} の声がないので無音`); const a = load(f), s = Math.round((l.hold ? HS(l.hold) : S(l.step)) * SR); let e = 0; for (const v of a) e += v * v; const g = .17 / Math.sqrt(e / a.length); for (let j = 0; j < a.length; j++) vo[(s + j) % N] += Math.tanh(a[j] * g * 1.1) ; for (let j = -2400; j < a.length + 7200; j++) { const k = (s + j + N) % N, d = j < 0 ? 1 + j / 2400 : j < a.length ? 1 : 1 - (j - a.length) / 7200; duck[k] = Math.min(duck[k], 1 - .7 * d); } });
-  for (let b = 16; b < 165; b += 4) if ((b < 48 || b >= 66) && !(b >= 99 && b < 116) && !(b >= 128 && b < 156) && !(b === 32)) { const s = S(b) * SR | 0; for (let i = 0; i < S(4) * SR; i++) pump[s + i] = Math.min(pump[s + i], 1 - .6 * Math.exp(-i / SR * 9)); }
+  for (let b = 16; b < 168; b += 4) if ((b < 48 || b >= 66) && !(b >= 99 && b < 116) && !(b >= 128 && b < 160) && !(b === 32)) { const s = S(b) * SR | 0; for (let i = 0; i < S(4) * SR; i++) pump[s + i] = Math.min(pump[s + i], 1 - .6 * Math.exp(-i / SR * 9)); }
   for (const [a, b] of [[60.5, 66], [99.3, 106.8], [107.1, 116]]) for (let i = S(a) * SR | 0; i < S(b) * SR; i++) gate[i] = Math.max(.12, 1 - (i / SR - S(a)) * 9) + (a > 90 ? .4 * cl((i / SR - S(a)) * 3) : 0);
   const { sfx, syn, mus } = base, out = bus();
   for (let c = 0; c < 2; c++) { const o = out[c];

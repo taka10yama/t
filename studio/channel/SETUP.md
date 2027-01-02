@@ -175,7 +175,7 @@ Did you know they had bodies? Yes or no 🗿
 
 ## 5本目（ピサの斜塔）
 
-ファイル: `pisa_post.mp4`（24.0秒。全サービス共通）
+ファイル: `pisa_post.mp4`（24.4秒。全サービス共通）
 
 ### タイトル（答えも、傾きのことも書かない）
 
