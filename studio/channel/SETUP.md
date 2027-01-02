@@ -140,6 +140,8 @@ Who said New York? Be honest. 🗽
 
 ファイル: `moai_post.mp4`（23.0秒。全サービス共通）
 
+公開済み: https://youtube.com/shorts/P8a5zldihVk
+
 ### タイトル（答えは書かない）
 
 ```
